@@ -29,6 +29,7 @@ object jacinta inherits Visual {
   method mover(dirección) {
     últimaDirección = dirección
     if ( not self.perdio() ) {             
+      game.sound("audioPaso.mp3").play()
       position = estadoMovimiento.moverseHacia(dirección, self) 
     } 
   }
