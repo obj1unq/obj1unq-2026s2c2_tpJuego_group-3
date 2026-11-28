@@ -285,7 +285,7 @@ object metaNivel3 inherits Meta {
 object intro {
     method image() = "introJuego.png"
     method position() = game.origin()
-    method siguienteVisual() = nivel3
+    method siguienteVisual() = introControles
     method iniciar() {
         nivelManager.iniciarIntro()
     }

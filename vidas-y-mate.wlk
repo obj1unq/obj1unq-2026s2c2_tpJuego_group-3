@@ -53,6 +53,7 @@ object mate {
 
     method usar() {
         estado = descargado
+        game.sound("audioTomarMate.mp3").play()
     }
 
 
@@ -76,6 +77,7 @@ object cargado {
 
     method intentarRecargar(mate, personaje) {
         game.say( personaje, "No necesito recargar el mate" )
+        game.sound("audioNoSePuede.mp3").play()
     }
 }
 
@@ -90,7 +92,8 @@ object descargado {
 
     method intentarRecargar(mate, personaje) {
         mate.recargar()
-        game.say( personaje, "¡Ya tengo agua para el mate!" )
+        game.sound("audioRecargarMate.mp3").play()
+        game.say( personaje, "¡Genial, recargué el mate!" )
     }
 }
 

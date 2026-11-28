@@ -29,6 +29,7 @@ object jacinta inherits Visual {
   method mover(dirección) {
     últimaDirección = dirección
     if ( not self.perdio() ) {             
+      game.sound("audioPaso.mp3").play()
       position = estadoMovimiento.moverseHacia(dirección, self) 
     } 
   }
@@ -61,6 +62,7 @@ object jacinta inherits Visual {
       self.recibirVidaExtra()
       mate.usar()
       game.say(self, "¡El mate me revive!" )
+      // game.sound("audioVidaExtra.mp3").play()
     }
   }
 
@@ -87,6 +89,7 @@ object jacinta inherits Visual {
       mate.intentarRecargar(self)
     } else {
         game.say( self, "Tengo que acercarme al lago para recargar el mate" )
+        game.sound("audioNoSePuede.mp3").play()
     }
   }
 
@@ -165,6 +168,7 @@ object jacinta inherits Visual {
 
   method usarFacon() {
     tieneFacon = true
+    game.sound("audioFacon.mp3").play()
     game.say( self, "Tomá" )
     self.guardarFacon()
   }
