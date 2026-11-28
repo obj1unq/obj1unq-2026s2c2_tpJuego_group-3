@@ -3,20 +3,17 @@ import wollok.game.*
 class IconoVida {
     var property position
 
-    var property visible = false
 
     method image() {
         return "vida.png"
     }
 
     method actualizar(debeMostrarse) {
-        if (debeMostrarse and not visible) {
+        if (debeMostrarse and not game.hasVisual(self)) {
             game.addVisual(self)
-            visible = true
         }
-        if (not debeMostrarse and visible) {
+        if (not debeMostrarse and game.hasVisual(self)) {
             game.removeVisual(self)
-            visible = false
         }
     }
 }

@@ -71,7 +71,7 @@ object nivel1 inherits Nivel { // pastizal
 
     override method actualizarNivel(){
         super()
-        return nivel2
+        return introNivel2
     }
 
     override method visualesNecesarias() {
@@ -107,7 +107,7 @@ object nivel2 inherits Nivel { // campo con caminos
         game.addVisual(lobizón)
 
         self.persecuciónAPersonaje()
-
+        config.inventario()
         super() 
 
         lago.activar()
@@ -131,7 +131,7 @@ object nivel2 inherits Nivel { // campo con caminos
 
     override method actualizarNivel() {
         super()
-        return nivel3
+        return introNivel3
     }
 
     override method visualesNecesarias() {
@@ -166,7 +166,7 @@ object nivel3 inherits Nivel { // peña
     override method activarNivel() {
         game.sound("audioNivel3.mp3").play()
 
-        // agregar la visual de la meta 
+        config.inventario()
 
         personaje.restaurarEstado()
 
@@ -278,14 +278,14 @@ object metaNivel2 inherits Meta {
 }
 
 object metaNivel3 inherits Meta {
-    override method position() = game.at(13, game.origin().y())
+    override method position() = game.at(12.5, 21)
     override method image() = "meta2.png"
 }
 
 object intro {
     method image() = "introJuego.png"
     method position() = game.origin()
-    method siguienteVisual() = introControles
+    method siguienteVisual() = nivel3
     method iniciar() {
         nivelManager.iniciarIntro()
     }
@@ -294,9 +294,44 @@ object intro {
 object introControles {
     method image() = "introControles.png"
     method position() = game.origin()
-    method siguienteVisual() = nivel1
+    method siguienteVisual() = introNivel1
     method iniciar() {
         nivelManager.iniciarIntro()
     }
 }
 
+object introNivel1 {
+    method image() = "introNivel1.png"
+    method position() = game.origin()
+    method siguienteVisual() = nivel1
+    method iniciar() {
+        nivelManager.iniciarIntro()
+    }
+}
+object introNivel2 {
+    method image() = "introNivel2.png"
+    method position() = game.origin()
+    method siguienteVisual() = nivel2
+    method iniciar() {
+        nivelManager.iniciarIntro()
+    }
+}
+object introNivel3 {
+    method image() = "introNivel3.png"
+    method position() = game.origin()
+    method siguienteVisual() = nivel3
+    method iniciar() {
+        nivelManager.iniciarIntro()
+    }
+}
+
+object gameOver {
+    var property nivelAnterior = nivel1
+
+    method image() = "gameover.png"
+    method position() = game.origin()
+    method siguienteVisual() = nivelAnterior
+    method iniciar() {
+        nivelManager.iniciarIntro()
+    }
+}

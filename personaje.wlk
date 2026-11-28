@@ -40,8 +40,7 @@ object jacinta inherits Visual {
     vidas.actualizar(vida)
 
     if ( self.perdio() ) {
-      nivelManager.reiniciarNivel()
-      //nivelManager.nivelActual(gameOver)
+      nivelManager.perder()
     }
   }
 

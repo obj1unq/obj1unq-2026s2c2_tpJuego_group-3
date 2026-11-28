@@ -28,6 +28,10 @@ object nivelManager {
     }
 
     method iniciarNivel() {
+        if(jacinta.perdio()){
+            mate.recargar()
+            jacinta.reiniciarEstado()
+        }
         jacinta.nivelActual(nivelActual)
 
         game.addVisual(nivelActual)
@@ -36,7 +40,7 @@ object nivelManager {
 
 	    config.teclas()
 
-        vidas.actualizar(jacinta.vida())
+        vidas.reiniciar(jacinta.vida())
 
         const personaje = nivelActual.personaje()
 
@@ -58,7 +62,7 @@ object nivelManager {
         
         nivelActual.iniciar()
 
-        vidas.reiniciar(jacinta.vida())
+        //vidas.reiniciar(jacinta.vida())
     }
 
     method metaActual() {
@@ -71,5 +75,12 @@ object nivelManager {
         self.iniciarNivel()
         mate.recargar()
         jacinta.reiniciarEstado()
+    }
+
+    method perder() {
+        game.clear()
+        gameOver.nivelAnterior(nivelActual)
+        nivelActual = gameOver
+        nivelActual.iniciar()
     }
 }
