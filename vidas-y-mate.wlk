@@ -96,7 +96,7 @@ object descargado {
     method intentarRecargar(mate, personaje) {
         mate.recargar()
         game.sound("audioRecargarMate.mp3").play()
-        game.say( personaje, "¡Ya tengo agua para el mate!" )
+        game.say( personaje, "¡Genial, recargué el mate!" )
     }
 }
 
