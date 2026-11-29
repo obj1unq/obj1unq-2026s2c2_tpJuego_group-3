@@ -56,6 +56,7 @@ object nivel1 inherits Nivel { // pastizal
         game.addVisual(mate)
         config.inventario()
         super()
+        game.addVisual(controlesNivel1)
         game.sound("audioNivel1y2.mp3").play()
     }
 
@@ -71,7 +72,7 @@ object nivel1 inherits Nivel { // pastizal
 
     override method actualizarNivel(){
         super()
-        return nivel2
+        return introNivel2
     }
 
     override method visualesNecesarias() {
@@ -107,8 +108,10 @@ object nivel2 inherits Nivel { // campo con caminos
         game.addVisual(lobizón)
 
         self.persecuciónAPersonaje()
-
+        config.inventario()
         super() 
+
+        game.addVisual(controlesNivel2)
 
         lago.activar()
         game.sound("audioNivel1y2.mp3").play()
@@ -131,7 +134,7 @@ object nivel2 inherits Nivel { // campo con caminos
 
     override method actualizarNivel() {
         super()
-        return nivel3
+        return introNivel3
     }
 
     override method visualesNecesarias() {
@@ -166,12 +169,15 @@ object nivel3 inherits Nivel { // peña
     override method activarNivel() {
         game.sound("audioNivel3.mp3").play()
 
-        // agregar la visual de la meta 
+        config.inventario()
 
         personaje.restaurarEstado()
 
         game.addVisual(mate)
+
         super()
+
+        game.addVisual(controlesNivel3)
 
         self.parejas()
     }
@@ -226,33 +232,6 @@ object nivel3 inherits Nivel { // peña
     }
 }
 
-object finDelJuego {
-    var property position = game.origin()
-
-    method image() {
-        return "gameWin.png"
-    }
-
-    method siguienteVisual() = creditos
-
-    method iniciar() {
-        nivelManager.iniciarIntro()
-    }
-}
-
-object creditos {
-    method position() = game.origin()
-    method image() = "creditos.png"
-
-    method siguienteVisual() {
-        return nivel1
-    }
-
-    method iniciar() {
-        nivelManager.iniciarIntro()
-    }
-}
-
 class Meta inherits Colisionable{
     var property position = game.at(23, 7)
     
@@ -270,7 +249,6 @@ class Meta inherits Colisionable{
     } 
 }
 object metaNivel1 inherits Meta {
-
 }
 
 object metaNivel2 inherits Meta {
@@ -278,25 +256,71 @@ object metaNivel2 inherits Meta {
 }
 
 object metaNivel3 inherits Meta {
-    override method position() = game.at(13, game.origin().y())
+    override method position() = game.at(13, 21)
     override method image() = "meta2.png"
 }
 
-object intro {
-    method image() = "introJuego.png"
+class Pantalla {
+   method image()
     method position() = game.origin()
-    method siguienteVisual() = introControles
+    method siguienteVisual()
     method iniciar() {
         nivelManager.iniciarIntro()
-    }
+    } 
 }
 
-object introControles {
-    method image() = "introControles.png"
-    method position() = game.origin()
-    method siguienteVisual() = nivel1
-    method iniciar() {
-        nivelManager.iniciarIntro()
-    }
+object intro inherits Pantalla {
+    override method image() = "introJuego.png"
+    override method siguienteVisual() = introControles
 }
 
+object introControles inherits Pantalla {
+    override method image() = "introControles.png"
+    override method siguienteVisual() = introNivel1
+}
+
+object introNivel1 inherits Pantalla {
+    override method image() = "introNivel1.png"
+    override method siguienteVisual() = nivel1
+}
+
+object introNivel2 inherits Pantalla {
+    override method image() = "introNivel2.png"
+    override method siguienteVisual() = nivel2
+}
+
+object introNivel3 inherits Pantalla {
+    override method image() = "introNivel3.png"
+    override method siguienteVisual() = nivel3
+}
+
+object gameOver inherits Pantalla {
+    var property nivelAnterior = nivel1
+
+    override method image() = "gameover.png"
+    override method siguienteVisual() = nivelAnterior
+}
+object finDelJuego inherits Pantalla {
+    override method image() = "gameWin.png"
+    override method siguienteVisual() = creditos
+}
+
+object creditos inherits Pantalla {
+    override method image() = "creditos.png"
+    override method siguienteVisual() = nivel1
+}
+
+object controlesNivel1 {
+    method image() = "controlesNivel1.png"   
+    method position() = game.at(20, 24)
+}
+
+object controlesNivel2 {
+    method image() = "controlesNivel2.png"   
+    method position() = game.at(20, 24)
+}
+
+object controlesNivel3 {
+    method image() = "controlesNivel3.png"   
+    method position() = game.at(20, 24)
+}

@@ -8,10 +8,9 @@ import factory.*
 import vidas-y-mate.*
 
 object nivelManager {
-    var property nivelActual = intro
-    //const nivelAnterior = nivelActual
+    var nivelActual = intro
 
-    //method nivelAnterior() = nivelAnterior
+    method nivelActual() = nivelActual
 
     method iniciarIntro() {
         config.teclasIntro()
@@ -28,6 +27,10 @@ object nivelManager {
     }
 
     method iniciarNivel() {
+        if(jacinta.perdio()){
+            mate.recargar()
+            jacinta.reiniciarEstado()
+        }
         jacinta.nivelActual(nivelActual)
 
         game.addVisual(nivelActual)
@@ -36,7 +39,7 @@ object nivelManager {
 
 	    config.teclas()
 
-        vidas.actualizar(jacinta.vida())
+        vidas.reiniciar(jacinta.vida())
 
         const personaje = nivelActual.personaje()
 
@@ -57,8 +60,6 @@ object nivelManager {
         nivelActual = nivelAnterior.actualizarNivel()
         
         nivelActual.iniciar()
-
-        vidas.reiniciar(jacinta.vida())
     }
 
     method metaActual() {
@@ -71,5 +72,12 @@ object nivelManager {
         self.iniciarNivel()
         mate.recargar()
         jacinta.reiniciarEstado()
+    }
+
+    method perder() {
+        game.clear()
+        gameOver.nivelAnterior(nivelActual)
+        nivelActual = gameOver
+        nivelActual.iniciar()
     }
 }
