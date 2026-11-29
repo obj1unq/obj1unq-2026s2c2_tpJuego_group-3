@@ -8,10 +8,9 @@ import factory.*
 import vidas-y-mate.*
 
 object nivelManager {
-    var property nivelActual = intro
-    //const nivelAnterior = nivelActual
+    var nivelActual = intro
 
-    //method nivelAnterior() = nivelAnterior
+    method nivelActual() = nivelActual
 
     method iniciarIntro() {
         config.teclasIntro()
@@ -61,8 +60,6 @@ object nivelManager {
         nivelActual = nivelAnterior.actualizarNivel()
         
         nivelActual.iniciar()
-
-        //vidas.reiniciar(jacinta.vida())
     }
 
     method metaActual() {
