@@ -12,10 +12,12 @@ import colision-y-clases.*
 class Nivel inherits Visual {
     var property personaje = jacinta
     var property position = game.origin()
+    const musica 
 
     method activarNivel() {
         
         game.addVisual(self.meta())
+        musica.play()
     }
 
     method image()
@@ -48,16 +50,19 @@ class Nivel inherits Visual {
     method iniciar(){
         nivelManager.iniciarNivel()
     }
+
+    method pararMusica() {
+        musica.stop()
+    }
 }
 
-object nivel1 inherits Nivel { // pastizal
+object nivel1 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // pastizal
     override method activarNivel() {
 	    factoryArbustos.crear()
         game.addVisual(mate)
         config.inventario()
         super()
         game.addVisual(controlesNivel1)
-        game.sound("audioNivel1y2.mp3").play()
     }
 
     override method image() {
@@ -97,7 +102,7 @@ object nivel1 inherits Nivel { // pastizal
     }
 }
 
-object nivel2 inherits Nivel { // campo con caminos
+object nivel2 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // campo con caminos
     override method activarNivel() {
         lago.desactivar()
 
@@ -114,7 +119,6 @@ object nivel2 inherits Nivel { // campo con caminos
         game.addVisual(controlesNivel2)
 
         lago.activar()
-        game.sound("audioNivel1y2.mp3").play()
     }
 
     method persecuciónAPersonaje() {
@@ -165,10 +169,8 @@ object nivel2 inherits Nivel { // campo con caminos
     }
 }
 
-object nivel3 inherits Nivel { // peña
+object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
     override method activarNivel() {
-        game.sound("audioNivel3.mp3").play()
-
         config.inventario()
 
         personaje.restaurarEstado()

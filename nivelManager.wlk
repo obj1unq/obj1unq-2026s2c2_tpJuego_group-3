@@ -54,6 +54,7 @@ object nivelManager {
 
     method actualizarNivel() {
         nivelActual.validarFinal()
+        nivelActual.pararMusica()
         game.clear()
 
         const nivelAnterior = nivelActual
@@ -75,6 +76,7 @@ object nivelManager {
     }
 
     method perder() {
+        nivelActual.pararMusica()
         game.clear()
         gameOver.nivelAnterior(nivelActual)
         nivelActual = gameOver
