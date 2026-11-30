@@ -68,12 +68,14 @@ object jacinta inherits Visual {
 
   method validarTomarMate(){   
     if ( not mate.puedeUsarse() ) {
+      game.sound("audioNoSePuede.mp3").play()
       self.error( "¡Se me terminaron los mates che!" )
     }
   }
 
   method validarCantidadVidas() {
     if ( vida >= 3 ) {
+      game.sound("audioNoSePuede.mp3").play()
       self.error( "No necesito tomar mate" )
     }
   }
