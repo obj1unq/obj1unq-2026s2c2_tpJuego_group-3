@@ -166,9 +166,9 @@ object jacinta inherits Visual {
   }
 
   // NIVEL 2 - LOBIZON
-  method intentarAhuyentar() {
+  method intentarUsarFacon() {
     if ( not self.perdio() ) {
-      nivelActual.ahuyentar()
+      nivelActual.usarFacon()
     }
   }
 

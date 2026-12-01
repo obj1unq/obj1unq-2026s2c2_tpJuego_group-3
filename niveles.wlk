@@ -38,7 +38,7 @@ class Nivel inherits Visual {
 
     method buscarEn(posicion) { } // para el uso de la tecla b
 
-    method ahuyentar() { } // para el uso de tecla f
+    method usarFacon() { } // para el uso de tecla f
 
     method recargarMate() { } // para el uso de tecla r
 
@@ -158,7 +158,7 @@ object nivel2 inherits Nivel { // campo con caminos
         super()
     }
 
-    override method ahuyentar() { // tecla f
+    override method usarFacon() { // tecla f
         personaje.usarFacon()
     }
 
@@ -220,7 +220,7 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         }
     }
 
-    override method ahuyentar() { // tecla f
+    override method usarFacon() { // tecla f
         personaje.usarFacon()
     }
 
