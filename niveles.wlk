@@ -53,7 +53,6 @@ class Nivel inherits Visual {
     method prepararPersonaje() {
         if(personaje.perdio()) {
             personaje.reiniciarSalud()
-            personaje.restaurarEstado()
         }
     }
 
@@ -139,7 +138,7 @@ object nivel2 inherits Nivel { // campo con caminos
 
     override method validarFinal(){
         if( game.hasVisual(lobizón) ){ 
-            game.say(personaje,  "Tengo que ahuyentar al lobizón" )
+            game.say(personaje, "Tengo que ahuyentar al lobizón" )
             self.error("")
         }
     }
@@ -156,6 +155,13 @@ object nivel2 inherits Nivel { // campo con caminos
     override method agregarPersonaje() {
         personaje.position(game.at(2, 21)) 
         super()
+    }
+
+    override method prepararPersonaje() {
+        if(personaje.perdio()) {
+            super()
+            personaje.restaurarEstado()
+        }
     }
 
     override method usarFacon() { // tecla f
