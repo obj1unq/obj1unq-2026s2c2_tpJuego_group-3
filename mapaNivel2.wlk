@@ -1,26 +1,17 @@
-// camino
-object c {
+// transitable
+object _ {
 
     method configurar(position) {
         mapaNivel2.registrarPosicionTransitable(position)
     }
 }
 
-// terreno bloqueado
+// bloqueado
 object x {
 
-    method configurar(position) {
-        // No hace nada: es terreno no transitable
-    }
+    method configurar(position) {} // No hace nada: es terreno no transitable
 }
 
-// terreno lago
-object l {
-
-    method configurar(position) {
-        mapaNivel2.registrarPosicionTransitable(position)
-    }
-}
 
 
 
