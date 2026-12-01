@@ -53,7 +53,6 @@ class Nivel inherits Visual {
     method prepararPersonaje() {
         if(personaje.perdio()) {
             personaje.reiniciarSalud()
-            personaje.restaurarEstado()
         }
     }
 
@@ -156,6 +155,13 @@ object nivel2 inherits Nivel { // campo con caminos
     override method agregarPersonaje() {
         personaje.position(game.at(2, 21)) 
         super()
+    }
+
+    override method prepararPersonaje() {
+        if(personaje.perdio()) {
+            super()
+            personaje.restaurarEstado()
+        }
     }
 
     override method ahuyentar() { // tecla f
