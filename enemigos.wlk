@@ -24,7 +24,7 @@ class Yarará inherits Colisionable {
           game.schedule(2000, {self.desaparecer()})
         }
         
-    }s
+    }
 
     method desaparecer() {
       if (game.hasVisual(self)){
