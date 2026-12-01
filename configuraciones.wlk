@@ -22,7 +22,7 @@ object config {
 
     	keyboard.t().onPressDo( { jacinta.tomarMate() } )     
     	keyboard.b().onPressDo( { jacinta.intentarBuscarEn( jacinta.position() ) } )
-		keyboard.f().onPressDo( { jacinta.intentarAhuyentar() } )
+		keyboard.f().onPressDo( { jacinta.intentarUsarFacon() } )
     	keyboard.r().onPressDo( { jacinta.intentarRecargarMate() } )
 	}
 
