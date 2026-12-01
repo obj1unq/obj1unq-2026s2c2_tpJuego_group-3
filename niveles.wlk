@@ -221,7 +221,7 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         if(personaje.perdio()) {
             super()
             morral.cargarIngredientes(ingredientesInicio)
-        }else{
+        } else {
             ingredientesInicio = personaje.ingredientes().copy()
         }
     }
@@ -301,7 +301,7 @@ object introNivel3 inherits Pantalla {
 object gameOver inherits Pantalla {
     var property nivelAnterior = nivel1
 
-    override method image() = "gameover.png"
+    override method image() = "gameOver.png"
     override method siguiente() = nivelAnterior
 }
 object finDelJuego inherits Pantalla {

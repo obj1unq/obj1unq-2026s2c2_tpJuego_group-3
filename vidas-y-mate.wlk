@@ -3,7 +3,6 @@ import wollok.game.*
 class IconoVida {
     const property position
 
-
     method image() {
         return "vida.png"
     }
@@ -45,8 +44,8 @@ object mate {
 
     method serTomadoPor(personaje) { //SE CAMBIO PARA POLIMORFISMO
         estado.serTomadoPor(self, personaje)
-    }
 
+    }
 
     method recargar() {
         estado = cargado

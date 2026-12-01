@@ -64,8 +64,9 @@ object jacinta inherits Visual {
   }
 
   // MATE - VIDA
-  method recibirVidaExtra() {         
-    vida += 1
+  method recibirVidaExtra() {       
+    self.validarCantidadVidas()  
+    vida = ( vida + 1 ).min(3)
     vidas.actualizar(vida)
   }
 
@@ -99,7 +100,6 @@ object jacinta inherits Visual {
 
   method reiniciarEstado() {
     self.reiniciarSalud()
-    self.restaurarEstado()
     ingredientes.vaciarMorral()
   }
 
