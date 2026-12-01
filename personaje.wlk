@@ -78,6 +78,7 @@ object jacinta inherits Visual {
 
   method validarCantidadVidas() { //SE QUEDA
     if ( vida >= 3 ) {
+      game.sound("audioNoSePuede.mp3").play()
       self.error( "No necesito tomar mate" )
     }
   }
