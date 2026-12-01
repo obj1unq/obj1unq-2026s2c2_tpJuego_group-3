@@ -2,7 +2,7 @@ import ingredientes.*
 import mainJuego.*
 import personaje.*
 import configuraciones.*
-import inventario.*
+import slot-y-morral.*
 
 describe "group of tests for jacinta" {
 
@@ -23,13 +23,13 @@ describe "Estado del inventario en demo" {
     
   }
   test "jacinta encuentra una calabaza" {
-    const slot1 = new Inventario(position = game.at(10, game.height()-1), numeroDeSlot = 0, personaje = jacinta)
+    const slot1 = new Slot( position = game.at(10, game.height()-1), numeroDeSlot = 0, personaje = jacinta )
 
-    assert.equals(0, jacinta.ingredientes().size())   //Jacinta no tiene ingredientes al inicio
+    assert.equals(0, jacinta.inventario().size())   //Jacinta no tiene ingredientes al inicio
     assert.equals("slot-vacio.png", slot1.image()) //El slot del inventario está vacío
     //jacinta.ingredientes().add(calabaza) //Se encuentra una calabaza y lo guarda
 
-    assert.equals(1, jacinta.ingredientes().size())  //Jacinta ahora tiene exactamente un ingrediente
+    assert.equals(1, jacinta.inventario().size())  //Jacinta ahora tiene exactamente un ingrediente
     assert.equals("slot-con-calabaza.png", slot1.image()) //Este ingrediente se ve en el slot del inventario
   }
 }

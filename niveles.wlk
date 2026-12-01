@@ -3,7 +3,7 @@ import personaje.*
 import factory.*
 import obstaculos.*
 import enemigos.*
-import inventario.*
+import slot-y-morral.*
 import vidas-y-mate.*
 import nivelManager.*
 import configuraciones.*
@@ -93,7 +93,7 @@ object nivel1 inherits Nivel { // pastizal
         super()
     }
 
-    override method buscarEn(posicion) { // tecla b
+    override method buscarEn(posicion) { // tecla b 
         personaje.buscarEn(posicion)
     }
 

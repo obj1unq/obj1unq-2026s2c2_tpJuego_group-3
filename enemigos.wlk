@@ -22,8 +22,7 @@ class Yarará inherits Colisionable {
           personaje.serEmpujada()
           arbusto.contenido(new Vacío( arbusto = arbusto ))
           game.schedule(2000, {self.desaparecer()})
-        }
-        
+        }   
     }
 
     method desaparecer() {

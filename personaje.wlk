@@ -2,7 +2,7 @@ import colision-y-clases.*
 import wollok.game.*
 import direcciones.*
 import obstaculos.*
-import inventario.*
+import slot-y-morral.*
 import vidas-y-mate.*
 import nivelManager.*
 import niveles.*
@@ -12,7 +12,7 @@ object jacinta inherits Visual {
 
   var property position = game.origin()
 
-  const ingredientes = morral 
+  const inventario = morral 
 
   var vida = 3
 
@@ -42,15 +42,15 @@ object jacinta inherits Visual {
     } 
   }
 
-  method ingredientes() = morral.ingredientes()
+  method inventario() = inventario.ingredientes()
 
-  method cantidadIngredientes() = morral.cantidadIngredientes()
+  method cantidadIngredientes() = inventario.cantidadIngredientes()
 
   method dejarIngrediente() {
-    morral.removerIngrediente()
+    inventario.removerIngrediente()
   }
 
-  method recibirDanio() {//CAMBIO DE MOMBRE
+  method recibirDanio() {
     vida = (vida - 1).max(0)
     vidas.actualizar(vida)
 
@@ -70,27 +70,27 @@ object jacinta inherits Visual {
     vidas.actualizar(vida)
   }
 
-  method tomarMate() { //CAMBIO DE RESPONSABILIDAD
+  method tomarMate() { 
     if ( not self.perdio() ) {
       self.validarCantidadVidas()
       mate.serTomadoPor(self)
     }
   }
 
-  method validarCantidadVidas() { //SE QUEDA
+  method validarCantidadVidas() {  
     if ( vida >= 3 ) {
       game.sound("audioNoSePuede.mp3").play()
       self.error( "No necesito tomar mate" )
     }
   }
 
-  method intentarRecargarMate() { //SE QUEDA
+  method intentarRecargarMate() {  
     if ( not self.perdio() ) {
       nivelActual.recargarMate()
     }
   }
 
-  method recargarMate() { //CAMBIO DE RESPONSABILIDAD
+  method recargarMate() {
     mate.serRecargadoEn(position, self)
   }
 
@@ -100,7 +100,7 @@ object jacinta inherits Visual {
 
   method reiniciarEstado() {
     self.reiniciarSalud()
-    ingredientes.vaciarMorral()
+    inventario.vaciarMorral()
   }
 
   method reiniciarSalud(){

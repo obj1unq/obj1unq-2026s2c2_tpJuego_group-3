@@ -1,5 +1,5 @@
 import personaje.*
-class Inventario {
+class Slot {
     const numeroDeSlot
     const property position
     const personaje
