@@ -53,7 +53,7 @@ object mate {
 
     method descargar() { //NUEVO METODO PARA POLIMORFISMO
         estado = descargado
-        game.sound("audioMate.mp3").play()
+        game.sound("audioTomarMate.mp3").play()
     }
 
     method serRecargadoEn(posicion, personaje) {  //SE CAMBIO PARA POLIMORFISMO
