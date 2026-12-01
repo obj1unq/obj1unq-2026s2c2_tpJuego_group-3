@@ -3,6 +3,7 @@ class Visual {
     method chocar(objeto) {
 
     }
+    method esUnArbusto() = false
 }
 
 class Colisionable inherits Visual {

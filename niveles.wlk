@@ -12,11 +12,11 @@ import colision-y-clases.*
 class Nivel inherits Visual {
     var property personaje = jacinta
     var property position = game.origin()
-    const musica 
+    const musica = game.sound("audioNivel1y2.mp3")
 
     method activarNivel() {
-        
         game.addVisual(self.meta())
+        game.addVisual(new CartelControles(image = self.imagenControles()))
         musica.play()
     }
 
@@ -24,20 +24,15 @@ class Nivel inherits Visual {
 
     method validarFinal()
 
-    method actualizarNivel(){
+    method siguiente(){
         self.validarFinal()
         return
-    }
-
-    method visualesNecesarias()
-
-    method remover() {
-        self.visualesNecesarias().forEach( { visual => game.removeVisual(visual) } )
     }
 
     method meta()
 
     method agregarPersonaje() {
+        self.prepararPersonaje()
         game.addVisual(personaje)
     }
 
@@ -54,15 +49,23 @@ class Nivel inherits Visual {
     method pararMusica() {
         musica.stop()
     }
+
+    method prepararPersonaje() {
+        if(personaje.perdio()) {
+            personaje.reiniciarSalud()
+        }
+    }
+
+    method imagenControles() 
+
 }
 
-object nivel1 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // pastizal
+object nivel1 inherits Nivel { // pastizal
     override method activarNivel() {
 	    factoryArbustos.crear()
         game.addVisual(mate)
         config.inventario()
         super()
-        game.addVisual(controlesNivel1)
     }
 
     override method image() {
@@ -75,13 +78,9 @@ object nivel1 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // past
         }
     }
 
-    override method actualizarNivel(){
+    override method siguiente(){
         super()
         return introNivel2
-    }
-
-    override method visualesNecesarias() {
-        return #{ self, metaNivel1 }
     }
 
     override method meta() {
@@ -97,28 +96,34 @@ object nivel1 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // past
         personaje.buscarEn(posicion)
     }
 
-    override method iniciar() {
-        nivelManager.reiniciarNivel()
+    override method prepararPersonaje() {
+        personaje.reiniciarEstado()
     }
+
+    override method imagenControles() = "controlesNivel1.png"
 }
 
-object nivel2 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // campo con caminos
+object nivel2 inherits Nivel { // campo con caminos
     override method activarNivel() {
         lago.desactivar()
 
         game.addVisual(mate)
 
-        game.addVisual(pampero)
-
-        game.addVisual(lobizón)
+        self.reiniciarEnemigos()
 
         self.persecuciónAPersonaje()
         config.inventario()
         super() 
 
-        game.addVisual(controlesNivel2)
-
         lago.activar()
+    }
+
+    method reiniciarEnemigos() {
+        pampero.position(game.at(15,15))
+        lobizón.position(game.at(20, 20))
+
+        game.addVisual(pampero)
+        game.addVisual(lobizón)
     }
 
     method persecuciónAPersonaje() {
@@ -136,23 +141,13 @@ object nivel2 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // camp
         }
     }
 
-    override method actualizarNivel() {
+    override method siguiente() {
         super()
         return introNivel3
     }
 
-    override method visualesNecesarias() {
-        return #{ metaNivel2, self }
-    }
-
     override method meta() {
         return metaNivel2
-    }
-
-    override method remover(){
-        super()
-        game.removeTickEvent( "movimientoPampero" )
-        game.removeTickEvent( "movimientoLobizon" )
     }
 
     override method agregarPersonaje() {
@@ -167,19 +162,16 @@ object nivel2 inherits Nivel(musica = game.sound("audioNivel1y2.mp3")) { // camp
     override method recargarMate() { // tecla r
         personaje.recargarMate()
     }
+    override method imagenControles() = "controlesNivel2.png"
 }
 
 object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
     override method activarNivel() {
         config.inventario()
 
-        personaje.restaurarEstado()
-
         game.addVisual(mate)
 
         super()
-
-        game.addVisual(controlesNivel3)
 
         self.parejas()
     }
@@ -205,33 +197,26 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         }
     }
 
-    override method actualizarNivel() {
+    override method siguiente() {
         super()
         return finDelJuego
-    }
-
-    override method visualesNecesarias() {
-        return #{ metaNivel3, self }
     }
 
     override method meta() {
         return metaNivel3
     }
 
-    override method remover() {
-        super()
-        game.removeTickEvent( "lanzamientoProyectilesPareja1" )
-        game.removeTickEvent( "lanzamientoProyectilesPareja2" )
-    }
-
     override method agregarPersonaje() {
         personaje.position(game.at(12, 1)) 
+        personaje.restaurarEstado()
         super()
     }
 
     override method ahuyentar() { // tecla f
         personaje.usarFacon()
     }
+
+    override method imagenControles() = "controlesNivel3.png"
 }
 
 class Meta inherits Colisionable{
@@ -247,7 +232,7 @@ class Meta inherits Colisionable{
     La clase visual tiene el metodo "chocar" que no hace nada
     */
     override method interactuarCon(personaje) { 
-        nivelManager.actualizarNivel()
+        nivelManager.actualizarEscena()
     } 
 }
 object metaNivel1 inherits Meta {
@@ -263,66 +248,58 @@ object metaNivel3 inherits Meta {
 }
 
 class Pantalla {
-   method image()
+    method image()
     method position() = game.origin()
-    method siguienteVisual()
+    method siguiente()
     method iniciar() {
-        nivelManager.iniciarIntro()
+        nivelManager.iniciarPantalla()
     } 
+    method validarFinal() {}
+    method pararMusica() {}
 }
 
 object intro inherits Pantalla {
     override method image() = "introJuego.png"
-    override method siguienteVisual() = introControles
+    override method siguiente() = introControles
 }
 
 object introControles inherits Pantalla {
     override method image() = "introControles.png"
-    override method siguienteVisual() = introNivel1
+    override method siguiente() = introNivel1
 }
 
 object introNivel1 inherits Pantalla {
     override method image() = "introNivel1.png"
-    override method siguienteVisual() = nivel1
+    override method siguiente() = nivel1
 }
 
 object introNivel2 inherits Pantalla {
     override method image() = "introNivel2.png"
-    override method siguienteVisual() = nivel2
+    override method siguiente() = nivel2
 }
 
 object introNivel3 inherits Pantalla {
     override method image() = "introNivel3.png"
-    override method siguienteVisual() = nivel3
+    override method siguiente() = nivel3
 }
 
 object gameOver inherits Pantalla {
     var property nivelAnterior = nivel1
 
     override method image() = "gameover.png"
-    override method siguienteVisual() = nivelAnterior
+    override method siguiente() = nivelAnterior
 }
 object finDelJuego inherits Pantalla {
     override method image() = "gameWin.png"
-    override method siguienteVisual() = creditos
+    override method siguiente() = creditos
 }
 
 object creditos inherits Pantalla {
     override method image() = "creditos.png"
-    override method siguienteVisual() = nivel1
+    override method siguiente() = nivel1
 }
 
-object controlesNivel1 {
-    method image() = "controlesNivel1.png"   
-    method position() = game.at(20, 24)
-}
-
-object controlesNivel2 {
-    method image() = "controlesNivel2.png"   
-    method position() = game.at(20, 24)
-}
-
-object controlesNivel3 {
-    method image() = "controlesNivel3.png"   
+class CartelControles {
+    const property image
     method position() = game.at(20, 24)
 }

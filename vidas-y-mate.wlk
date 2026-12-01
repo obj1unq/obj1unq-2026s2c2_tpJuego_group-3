@@ -1,7 +1,7 @@
 import wollok.game.*
 
 class IconoVida {
-    var property position
+    const property position
 
 
     method image() {
@@ -28,20 +28,12 @@ object vidas {
         vida2.actualizar(cantidad >= 2)
         vida3.actualizar(cantidad >= 3)
     }
-
-    method reiniciar(cantidad) {
-        vida1.actualizar(false)
-        vida2.actualizar(false)
-        vida3.actualizar(false)
-
-        self.actualizar(cantidad)
-    }
 }
 
 object mate {
-    var property position = game.at(5, 24)
+    const property position = game.at(5, 24)
     
-    var property estado = cargado
+    var estado = cargado
 
     method image() {
         return estado.imagen()
@@ -51,9 +43,8 @@ object mate {
         return estado.sePuedeUsar()
     }
 
-    method usar() {
-        estado = descargado
-        game.sound("audioTomarMate.mp3").play()
+    method serTomadoPor(personaje) { //SE CAMBIO PARA POLIMORFISMO
+        estado.serTomadoPor(self, personaje)
     }
 
 
@@ -61,8 +52,19 @@ object mate {
         estado = cargado
     }
 
-    method intentarRecargar(personaje) {
-        estado.intentarRecargar(self, personaje)
+    method descargar() { //NUEVO METODO PARA POLIMORFISMO
+        estado = descargado
+        game.sound("audioMate.mp3").play()
+    }
+
+    method serRecargadoEn(posicion, personaje) {  //SE CAMBIO PARA POLIMORFISMO
+        if(lago.contiene(posicion)) {
+            estado.recargar(self, personaje)
+        } else {
+            game.say( personaje, "Tengo que acercarme al lago para recargar el mate" )
+            game.sound("audioNoSePuede.mp3").play()
+        }
+        
     }
 }
 
@@ -71,11 +73,16 @@ object cargado {
         return "mate.png"
     }
 
-    method sePuedeUsar(){
-        return true
+    //method sePuedeUsar(){
+    //    return true
+    //} Con el polimorfismo no hace falta este metodo
+    method serTomadoPor(unMate, personaje) { //NUEVO METODO PARA POLIMORFISMO
+        personaje.recibirVidaExtra()
+        unMate.descargar()
+        game.say( personaje, "¡Qué rico el mate!" )
     }
 
-    method intentarRecargar(mate, personaje) {
+    method recargar(mate, personaje) {
         game.say( personaje, "No necesito recargar el mate" )
         game.sound("audioNoSePuede.mp3").play()
     }
@@ -86,11 +93,16 @@ object descargado {
         return "mate-inactivo.png"
     }
 
-    method sePuedeUsar(){
-        return false
+    //method sePuedeUsar(){
+    //    return false
+    //} Con el polimorfismo no hace falta este metodo
+
+    method serTomadoPor(unMate, personaje) { //NUEVO METODO PARA POLIMORFISMO
+        game.sound("audioNoSePuede.mp3").play()
+        self.error( "¡Se me terminó el mate che!" )
     }
 
-    method intentarRecargar(mate, personaje) {
+    method recargar(mate, personaje) {
         mate.recargar()
         game.sound("audioRecargarMate.mp3").play()
         game.say( personaje, "¡Genial, recargué el mate!" )
@@ -98,7 +110,7 @@ object descargado {
 }
 
 object lago {
-    var property activo = false
+    var activo = false
 
     method activar() {
         activo = true

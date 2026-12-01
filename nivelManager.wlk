@@ -8,78 +8,53 @@ import factory.*
 import vidas-y-mate.*
 
 object nivelManager {
-    var nivelActual = intro
+    var escenaActual = intro
 
-    method nivelActual() = nivelActual
+    method escenaActual() = escenaActual
 
-    method iniciarIntro() {
+    method iniciarPantalla() {
         config.teclasIntro()
-        game.addVisual(nivelActual)
-    }
-
-    method actualizarVisual() {
-        game.clear()
-        
-        const nivelAnterior = nivelActual
-        nivelActual = nivelAnterior.siguienteVisual()
-        
-        nivelActual.iniciar()
+        game.addVisual(escenaActual)
     }
 
     method iniciarNivel() {
-        if(jacinta.perdio()){
-            mate.recargar()
-            jacinta.reiniciarEstado()
-        }
-        jacinta.nivelActual(nivelActual)
+        jacinta.nivelActual(escenaActual)
 
-        game.addVisual(nivelActual)
+        game.addVisual(escenaActual)
 
-        nivelActual.activarNivel()
+        escenaActual.activarNivel()
 
 	    config.teclas()
 
-        vidas.reiniciar(jacinta.vida())
+        vidas.actualizar(jacinta.vida())
 
-        const personaje = nivelActual.personaje()
+        const personaje = escenaActual.personaje()
 
         if (game.hasVisual(personaje)) {
             game.removeVisual(personaje)
         }
 
-        nivelActual.agregarPersonaje()
+        escenaActual.agregarPersonaje()
 
         game.onCollideDo(jacinta, { objeto => objeto.chocar(jacinta)} )
     }
 
-    method actualizarNivel() {
-        nivelActual.validarFinal()
-        nivelActual.pararMusica()
+    method actualizarEscena() {
+        escenaActual.validarFinal()
+        escenaActual.pararMusica()
         game.clear()
 
-        const nivelAnterior = nivelActual
-        nivelActual = nivelAnterior.actualizarNivel()
+        const nivelAnterior = escenaActual
+        escenaActual = nivelAnterior.siguiente()
         
-        nivelActual.iniciar()
-    }
-
-    method metaActual() {
-        return nivelActual.meta()
-    }
-
-    method reiniciarNivel() {
-        game.clear()
-
-        self.iniciarNivel()
-        mate.recargar()
-        jacinta.reiniciarEstado()
+        escenaActual.iniciar()
     }
 
     method perder() {
-        nivelActual.pararMusica()
+        escenaActual.pararMusica()
         game.clear()
-        gameOver.nivelAnterior(nivelActual)
-        nivelActual = gameOver
-        nivelActual.iniciar()
+        gameOver.nivelAnterior(escenaActual)
+        escenaActual = gameOver
+        escenaActual.iniciar()
     }
 }

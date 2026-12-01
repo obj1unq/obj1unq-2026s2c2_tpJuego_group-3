@@ -7,7 +7,7 @@ import ingredientes.*
 // NIVEL 1
 class Arbusto inherits Visual {
     var property position
-    var property tipo 
+    const tipo 
     var property contenido = null // yarará, vacío o ingrediente, se setean despues del new
 
     method image() {
@@ -23,7 +23,7 @@ class Arbusto inherits Visual {
       tipo.estado("buscado")
     }
 
-    method esUnArbusto() = true
+    override method esUnArbusto() = true
 
     method marcarIngredienteRecolectado() {
       contenido = new Recolectado( arbusto = self )
@@ -40,7 +40,7 @@ class TipoArbusto {
 }
 
 class Vacío {
-  var property arbusto
+  const arbusto
 
   method position() = arbusto.position()
 

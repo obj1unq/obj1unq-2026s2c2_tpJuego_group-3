@@ -36,7 +36,7 @@ object config {
 	}
 
 	method teclasIntro() {
-		keyboard.space().onPressDo( {nivelManager.actualizarVisual()} )
+		keyboard.space().onPressDo( {nivelManager.actualizarEscena()} )
 	}
 }
 
