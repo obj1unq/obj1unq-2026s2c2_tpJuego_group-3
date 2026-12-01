@@ -44,6 +44,12 @@ object jacinta inherits Visual {
 
   method ingredientes() = morral.ingredientes()
 
+  method cantidadIngredientes() = morral.cantidadIngredientes()
+
+  method dejarIngrediente() {
+    morral.removerIngrediente()
+  }
+
   method recibirDanio() {//CAMBIO DE MOMBRE
     vida = (vida - 1).max(0)
     vidas.actualizar(vida)
@@ -70,12 +76,6 @@ object jacinta inherits Visual {
     }
   }
 
-  //method validarTomarMate(){ //SE VA
-  //  if ( not mate.puedeUsarse() ) {
-  //    self.error( "¡Se me terminaron los mates che!" )
-  //  }
-  //}
-
   method validarCantidadVidas() { //SE QUEDA
     if ( vida >= 3 ) {
       game.sound("audioNoSePuede.mp3").play()
@@ -99,6 +99,7 @@ object jacinta inherits Visual {
 
   method reiniciarEstado() {
     self.reiniciarSalud()
+    self.restaurarEstado()
     ingredientes.vaciarMorral()
   }
 

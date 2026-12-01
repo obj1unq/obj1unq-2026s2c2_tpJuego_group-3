@@ -22,9 +22,9 @@ class Nivel inherits Visual {
 
     method image()
 
-    method validarFinal()
+    method validarFinal() {}
 
-    method siguiente(){
+    method siguiente() {
         self.validarFinal()
         return
     }
@@ -53,6 +53,7 @@ class Nivel inherits Visual {
     method prepararPersonaje() {
         if(personaje.perdio()) {
             personaje.reiniciarSalud()
+            personaje.restaurarEstado()
         }
     }
 
@@ -74,7 +75,8 @@ object nivel1 inherits Nivel { // pastizal
 
     override method validarFinal(){
         if( morral.cantidadIngredientes() < 3 ) {
-            self.error( "Me faltan ingredientes" )
+            game.say(personaje,  "Me faltan ingredientes" )
+            self.error("")
         }
     }
 
@@ -137,7 +139,8 @@ object nivel2 inherits Nivel { // campo con caminos
 
     override method validarFinal(){
         if( game.hasVisual(lobizón) ){ 
-            self.error( "Todavía tengo que eliminar al lobizón" ) // "Tengo que llegar al pueblo sano y salvo"
+            game.say(personaje,  "Tengo que ahuyentar al lobizón" )
+            self.error("")
         }
     }
 
@@ -166,6 +169,8 @@ object nivel2 inherits Nivel { // campo con caminos
 }
 
 object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
+    var ingredientesInicio = []
+
     override method activarNivel() {
         config.inventario()
 
@@ -191,12 +196,6 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         return "fondoNivel3.png"
     }
 
-    override method validarFinal() {
-        if ( personaje.vida() <= 0 ) {  // Me falta definir la condicion del nivel 3 REVISAR !
-            self.error( "Tengo que llegar a la cocina si o si" )
-        }
-    }
-
     override method siguiente() {
         super()
         return finDelJuego
@@ -212,6 +211,15 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         super()
     }
 
+    override method prepararPersonaje() {
+        if(personaje.perdio()) {
+            super()
+            morral.cargarIngredientes(ingredientesInicio)
+        }else{
+            ingredientesInicio = personaje.ingredientes().copy()
+        }
+    }
+
     override method ahuyentar() { // tecla f
         personaje.usarFacon()
     }
@@ -223,14 +231,6 @@ class Meta inherits Colisionable{
     var property position = game.at(23, 7)
     
     method image() = "meta.png" 
-
-    /* RESUELTO
-    Implementar la colision en Jacinta unicamente, "chocar" los que no tengan colision no hacen nada, los que si "interactuarCon"
-    Hay una clase colisionables: Meta, Lobi, Pampeano al "chocar" deben usar "interactuarCon"
-    En todos los objetos visuales que puedan conlisionar con Jacinta deben entender el mensaje "chocar"
-    meta hereda de la clase "colisionable", y esta hereda de la clase "visual" 
-    La clase visual tiene el metodo "chocar" que no hace nada
-    */
     override method interactuarCon(personaje) { 
         nivelManager.actualizarEscena()
     } 
@@ -245,6 +245,15 @@ object metaNivel2 inherits Meta {
 object metaNivel3 inherits Meta {
     override method position() = game.at(13, 21)
     override method image() = "meta2.png"
+
+    override method interactuarCon(personaje) { 
+        if(personaje.cantidadIngredientes() > 1) {
+            personaje.dejarIngrediente()
+        } else {
+            personaje.dejarIngrediente()
+            nivelManager.actualizarEscena()
+        }
+    }
 }
 
 class Pantalla {

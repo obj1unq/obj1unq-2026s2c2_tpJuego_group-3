@@ -20,6 +20,7 @@ object morral {
     method ingredientes() {
         return ingredientes
     }
+    
     method agregarIngrediente(ingrediente) {
         ingredientes.add(ingrediente)
     }
@@ -33,9 +34,15 @@ object morral {
     }
 
     method vaciarMorral() {
-        ingredientes.forEach({ingrediente => self.perderIngrediente(ingrediente)})
+        ingredientes.clear()
     }
-    method perderIngrediente(ingrediente) {
-        ingredientes.remove(ingrediente)
+
+    method removerIngrediente() {
+        ingredientes.remove(ingredientes.first())
+    }
+
+    method cargarIngredientes(unosIngredientes) {
+        self.vaciarMorral()
+        ingredientes.addAll(unosIngredientes)
     }
 }
