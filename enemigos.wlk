@@ -1,10 +1,11 @@
 import personaje.*
 import colision-y-clases.*
 import direcciones.*
+import obstaculos.*
 
 // NIVEL 1
 class Yarará inherits Colisionable {
-    var property arbusto
+    const arbusto
 
     method position() { return arbusto.position() }
 
@@ -13,11 +14,23 @@ class Yarará inherits Colisionable {
     }
 
     override method interactuarCon(personaje) {
-        game.addVisual(self)
+        if(not game.hasVisual(self)) {
+          game.addVisual(self)
+          game.sound("audioYarara.mp3").play()
+          personaje.recibirDanio()
+          game.say( personaje, "¡Ay! me picó una yarará" )
+          personaje.serEmpujada()
+          arbusto.contenido(new Vacío( arbusto = arbusto ))
+          game.schedule(2000, {self.desaparecer()})
+        }
+        
+    }
+
+    method desaparecer() {
+      if (game.hasVisual(self)){
         game.sound("audioYarara.mp3").play()
-        personaje.ataqueDeEnemigo()
-        game.say( personaje, "¡Ay! me picó una yarará" )
-        personaje.serEmpujada()
+        game.removeVisual(self)
+      }
     }
 }
 
@@ -35,7 +48,7 @@ object lobizón inherits Perseguidor( position = game.at(20, 20) ) {
         } else {
             game.say( personaje, "¡Aia!" )
             game.say( self, "¡Grrggrrgrr!" )
-            personaje.ataqueDeEnemigo()
+            personaje.recibirDanio()
         }
     }
 
@@ -49,9 +62,9 @@ object lobizón inherits Perseguidor( position = game.at(20, 20) ) {
 // NIVEL 3
 class ParejaDeBaile inherits Visual {
   const imagen
-  const property posicionX 
+  const posicionX 
   const objetivo = jacinta 
-  const property tipoProyectil // alpargata, pañuelo o sombrero
+  const tipoProyectil // alpargata, pañuelo o sombrero
   var proyectilesLanzados = 0 // contador
   const proyectilesMáximos = 10
 
@@ -120,7 +133,6 @@ class Proyectil inherits Perseguidor {
     } else {
         self.impactar(personaje)
     }
-    game.removeVisual(self)
   }
 
   method serEliminadoPor(personaje) {
@@ -128,7 +140,7 @@ class Proyectil inherits Perseguidor {
   }
 
   method impactar(personaje){
-    personaje.ataqueDeEnemigo()
+    personaje.recibirDanio()
   }
 
   method desaparecer(nombreTick) {

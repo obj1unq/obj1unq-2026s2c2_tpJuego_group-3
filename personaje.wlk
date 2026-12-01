@@ -8,19 +8,27 @@ import nivelManager.*
 import niveles.*
 
 object jacinta inherits Visual {
-  var property nivelActual = nivelManager.nivelActual()
+  var property nivelActual = nivelManager.escenaActual()
 
   var property position = game.origin()
 
-  var property ingredientes = morral 
+  const ingredientes = morral 
 
-  var property vida = 3
+  var vida = 3
 
   var últimaDirección = abajo
 
-  var property estadoMovimiento = normal
+  var estadoMovimiento = normal
 
-  var property tieneFacon = false 
+  var tieneFacon = false 
+
+  method vida() {
+    return vida
+  }
+
+  method tieneFacon() {
+    return tieneFacon
+  }
 
   method image() { 
     return últimaDirección.imagenPersonaje( tieneFacon )
@@ -36,7 +44,7 @@ object jacinta inherits Visual {
 
   method ingredientes() = morral.ingredientes()
 
-  method ataqueDeEnemigo() {
+  method recibirDanio() {//CAMBIO DE MOMBRE
     vida = (vida - 1).max(0)
     vidas.actualizar(vida)
 
@@ -55,44 +63,34 @@ object jacinta inherits Visual {
     vidas.actualizar(vida)
   }
 
-  method tomarMate() {
+  method tomarMate() { //CAMBIO DE RESPONSABILIDAD
     if ( not self.perdio() ) {
-      self.validarTomarMate()
       self.validarCantidadVidas()
-      self.recibirVidaExtra()
-      mate.usar()
-      game.say(self, "¡El mate me revive!" )
-      // game.sound("audioVidaExtra.mp3").play()
+      mate.serTomadoPor(self)
     }
   }
 
-  method validarTomarMate(){   
-    if ( not mate.puedeUsarse() ) {
-      game.sound("audioNoSePuede.mp3").play()
-      self.error( "¡Se me terminaron los mates che!" )
-    }
-  }
+  //method validarTomarMate(){ //SE VA
+  //  if ( not mate.puedeUsarse() ) {
+  //    self.error( "¡Se me terminaron los mates che!" )
+  //  }
+  //}
 
-  method validarCantidadVidas() {
+  method validarCantidadVidas() { //SE QUEDA
     if ( vida >= 3 ) {
       game.sound("audioNoSePuede.mp3").play()
       self.error( "No necesito tomar mate" )
     }
   }
 
-  method intentarRecargarMate() {
+  method intentarRecargarMate() { //SE QUEDA
     if ( not self.perdio() ) {
       nivelActual.recargarMate()
     }
   }
 
-  method recargarMate() {       
-    if ( self.estáEnElLago() ) {
-      mate.intentarRecargar(self)
-    } else {
-        game.say( self, "Tengo que acercarme al lago para recargar el mate" )
-        game.sound("audioNoSePuede.mp3").play()
-    }
+  method recargarMate() { //CAMBIO DE RESPONSABILIDAD
+    mate.serRecargadoEn(position, self)
   }
 
   method estáEnElLago() {
@@ -100,9 +98,14 @@ object jacinta inherits Visual {
   }
 
   method reiniciarEstado() {
+    self.reiniciarSalud()
+    ingredientes.vaciarMorral()
+  }
+
+  method reiniciarSalud(){
     vida = 3
     vidas.actualizar(vida)
-    ingredientes.vaciarMorral()
+    mate.recargar()
   }
 
 

@@ -1,8 +1,8 @@
 import personaje.*
 class Inventario {
-    var property numeroDeSlot
-    var property position
-    var property personaje
+    const numeroDeSlot
+    const property position
+    const personaje
 
     method image() {
         return "slot" + if(personaje.ingredientes().size() > numeroDeSlot){ 
@@ -15,10 +15,11 @@ class Inventario {
 }
 
 object morral {
-    var property ingredientes = []    // lo hice como lista porque entiendo que puede tener repetidos
+    const ingredientes = []    // lo hice como lista porque entiendo que puede tener repetidos
 
-    var property position = game.at(12, 24)
-
+    method ingredientes() {
+        return ingredientes
+    }
     method agregarIngrediente(ingrediente) {
         ingredientes.add(ingrediente)
     }

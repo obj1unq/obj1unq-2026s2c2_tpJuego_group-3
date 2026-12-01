@@ -1,7 +1,7 @@
 import inventario.*
 
 class Ingrediente {
-    var property arbusto
+    const arbusto
 
     method position() = arbusto.position() 
 
@@ -42,7 +42,7 @@ class Choclo inherits Ingrediente {
 }
 
 class Recolectado {
-    var property arbusto
+    const arbusto
 
     method position() = arbusto.position() 
 

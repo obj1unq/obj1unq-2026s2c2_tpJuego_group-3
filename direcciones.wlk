@@ -57,7 +57,5 @@ object izquierda{
 
     method opuesta() = derecha
 
-    method imagenPersonaje() = "jacinta.png"
-
     method imagenPersonaje(conFacon) = if (conFacon) "jacintaConFacon.png" else "jacinta.png"
 }
