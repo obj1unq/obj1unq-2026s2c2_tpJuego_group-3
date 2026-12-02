@@ -20,6 +20,8 @@ object jacinta inherits Visual {
 
   var tieneFacon = false 
 
+  method estadoMovimiento() = estadoMovimiento
+
   method vida() {
     return vida
   }
