@@ -65,7 +65,7 @@ object nivel1 inherits Nivel { // pastizal
     override method activarNivel() {
 	    factoryArbustos.crear()
         game.addVisual(mate)
-        config.inventario()
+        config.slot()
         super()
     }
 
@@ -111,7 +111,7 @@ object nivel2 inherits Nivel { // campo con caminos
         game.addVisual(mate)
         self.reiniciarEnemigos()
         self.persecuciónAPersonaje()
-        config.inventario()
+        config.slot()
         super() 
         lago.activar()
     }
@@ -175,7 +175,7 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
     var ingredientesInicio = []
 
     override method activarNivel() {
-        config.inventario()
+        config.slot()
         game.addVisual(mate)
         super()
         self.parejas()
@@ -216,7 +216,7 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
             super()
             morral.cargarIngredientes(ingredientesInicio)
         } else {
-            ingredientesInicio = personaje.ingredientes().copy()
+            ingredientesInicio = personaje.inventario().copy()
         }
     }
 

@@ -26,7 +26,7 @@ object config {
     	keyboard.r().onPressDo( { jacinta.intentarRecargarMate() } )
 	}
 
-	method inventario() {
+	method slot() {
 		const slot1 = new Slot( position = game.at(10, game.height()-2), numeroDeSlot = 0, personaje = jacinta )
 		const slot2 = new Slot( position = game.at(12, game.height()-2), numeroDeSlot = 1, personaje = jacinta )
 		const slot3 = new Slot( position = game.at(14, game.height()-2), numeroDeSlot = 2, personaje = jacinta )

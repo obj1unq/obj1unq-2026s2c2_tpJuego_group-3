@@ -19,7 +19,7 @@ describe "group of tests for jacinta" {
 describe "Estado del inventario en demo" {
   method initialize() {
     config.configurarEscenario()
-    config.inventario()
+    config.slot()
     
   }
   test "jacinta encuentra una calabaza" {
