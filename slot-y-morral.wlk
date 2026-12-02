@@ -5,8 +5,8 @@ class Slot {
     const personaje
 
     method image() {
-        return "slot" + if(personaje.ingredientes().size() > numeroDeSlot){ 
-            const ingrediente = personaje.ingredientes().get(numeroDeSlot)
+        return "slot" + if(personaje.inventario().size() > numeroDeSlot){ 
+            const ingrediente = personaje.inventario().get(numeroDeSlot)
             "-con-" + ingrediente.nombre() + ".png"
         } else {
             "-vacio.png"
