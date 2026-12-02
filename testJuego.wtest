@@ -224,7 +224,6 @@ describe "nivel 2" {
     morral.agregarIngrediente(papa)
     morral.agregarIngrediente(choclo)
 
-    game.addVisual(lobizón) // lobizón sigue vivo
     assert.throwsException( { nivel2.validarFinal() } )
   }
 }
