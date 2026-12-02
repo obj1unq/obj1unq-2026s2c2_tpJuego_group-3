@@ -11,6 +11,7 @@ import obstaculos.*
 import personaje.*
 import slot-y-morral.*
 import vidas-y-mate.*
+import mapas.*
 
 describe "nivel 1" {
   method initialize() {
@@ -179,7 +180,33 @@ describe "nivel manager y niveles" {
       morral.agregarIngrediente(choclo)
       morral.agregarIngrediente(cebolla)
       assert.throwsException( { nivel1.validarFinal() } )
+  }  
+}
+
+
+describe "matrices"{
+
+  method initialize() {
+    game.width(26)
+    game.height(26)
+    nivelManager.escenaActual(nivel3)
+    jacinta.position( game.at(0, 5) )
   }
 
-  
+  test "Es celda transitable"{    
+    assert.that( mapaNivel3.puedePisarse( game.at(18, 7) ) )
+  }
+
+  test "Es celda bloqueada"{
+    assert.notThat( mapaNivel2.puedePisarse( game.at(0, 0) ) )
+  }
+
+test "Jacinta puede moverse a una posicion transitable" {
+    jacinta.mover(arriba)
+    assert.equals( game.at(0, 6), jacinta.position() )
+  }
+
+  test "Jacinta no puede moverse a una posicion bloqueada" {
+    assert.throwsException( { jacinta.mover(abajo) } )
+  } 
 }
