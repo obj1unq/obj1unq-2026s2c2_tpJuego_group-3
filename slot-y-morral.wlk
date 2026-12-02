@@ -1,12 +1,12 @@
 import personaje.*
-class Inventario {
+class Slot {
     const numeroDeSlot
     const property position
     const personaje
 
     method image() {
-        return "slot" + if(personaje.ingredientes().size() > numeroDeSlot){ 
-            const ingrediente = personaje.ingredientes().get(numeroDeSlot)
+        return "slot" + if(personaje.inventario().size() > numeroDeSlot){ 
+            const ingrediente = personaje.inventario().get(numeroDeSlot)
             "-con-" + ingrediente.nombre() + ".png"
         } else {
             "-vacio.png"
@@ -15,11 +15,8 @@ class Inventario {
 }
 
 object morral {
-    const ingredientes = []    // lo hice como lista porque entiendo que puede tener repetidos
-
-    method ingredientes() {
-        return ingredientes
-    }
+    const property ingredientes = []    // lo hice como lista porque entiendo que puede tener repetidos
+    
     method agregarIngrediente(ingrediente) {
         ingredientes.add(ingrediente)
     }
@@ -33,9 +30,15 @@ object morral {
     }
 
     method vaciarMorral() {
-        ingredientes.forEach({ingrediente => self.perderIngrediente(ingrediente)})
+        ingredientes.clear()
     }
-    method perderIngrediente(ingrediente) {
-        ingredientes.remove(ingrediente)
+
+    method removerIngrediente() {
+        ingredientes.remove(ingredientes.first())
+    }
+
+    method cargarIngredientes(unosIngredientes) {
+        self.vaciarMorral()
+        ingredientes.addAll(unosIngredientes)
     }
 }

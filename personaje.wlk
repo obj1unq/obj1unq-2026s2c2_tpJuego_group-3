@@ -2,7 +2,7 @@ import colision-y-clases.*
 import wollok.game.*
 import direcciones.*
 import obstaculos.*
-import inventario.*
+import slot-y-morral.*
 import vidas-y-mate.*
 import nivelManager.*
 import niveles.*
@@ -12,7 +12,7 @@ object jacinta inherits Visual {
 
   var property position = game.origin()
 
-  const ingredientes = morral 
+  const inventario = morral 
 
   var vida = 3
 
@@ -42,9 +42,15 @@ object jacinta inherits Visual {
     } 
   }
 
-  method ingredientes() = morral.ingredientes()
+  method inventario() = inventario.ingredientes()
 
-  method recibirDanio() {//CAMBIO DE MOMBRE
+  method cantidadIngredientes() = inventario.cantidadIngredientes()
+
+  method dejarIngrediente() {
+    inventario.removerIngrediente()
+  }
+
+  method recibirDanio() {
     vida = (vida - 1).max(0)
     vidas.actualizar(vida)
 
@@ -58,38 +64,33 @@ object jacinta inherits Visual {
   }
 
   // MATE - VIDA
-  method recibirVidaExtra() {         
-    vida += 1
+  method recibirVidaExtra() {       
+    self.validarCantidadVidas()  
+    vida = ( vida + 1 ).min(3)
     vidas.actualizar(vida)
   }
 
-  method tomarMate() { //CAMBIO DE RESPONSABILIDAD
+  method tomarMate() { 
     if ( not self.perdio() ) {
       self.validarCantidadVidas()
       mate.serTomadoPor(self)
     }
   }
 
-  //method validarTomarMate(){ //SE VA
-  //  if ( not mate.puedeUsarse() ) {
-  //    self.error( "¡Se me terminaron los mates che!" )
-  //  }
-  //}
-
-  method validarCantidadVidas() { //SE QUEDA
+  method validarCantidadVidas() {  
     if ( vida >= 3 ) {
       game.sound("audioNoSePuede.mp3").play()
       self.error( "No necesito tomar mate" )
     }
   }
 
-  method intentarRecargarMate() { //SE QUEDA
+  method intentarRecargarMate() {  
     if ( not self.perdio() ) {
       nivelActual.recargarMate()
     }
   }
 
-  method recargarMate() { //CAMBIO DE RESPONSABILIDAD
+  method recargarMate() {
     mate.serRecargadoEn(position, self)
   }
 
@@ -99,7 +100,7 @@ object jacinta inherits Visual {
 
   method reiniciarEstado() {
     self.reiniciarSalud()
-    ingredientes.vaciarMorral()
+    inventario.vaciarMorral()
   }
 
   method reiniciarSalud(){
@@ -165,9 +166,9 @@ object jacinta inherits Visual {
   }
 
   // NIVEL 2 - LOBIZON
-  method intentarAhuyentar() {
+  method intentarUsarFacon() {
     if ( not self.perdio() ) {
-      nivelActual.ahuyentar()
+      nivelActual.usarFacon()
     }
   }
 

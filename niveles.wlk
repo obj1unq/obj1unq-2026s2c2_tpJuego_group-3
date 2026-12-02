@@ -3,7 +3,7 @@ import personaje.*
 import factory.*
 import obstaculos.*
 import enemigos.*
-import inventario.*
+import slot-y-morral.*
 import vidas-y-mate.*
 import nivelManager.*
 import configuraciones.*
@@ -15,6 +15,7 @@ class Nivel inherits Visual {
     const musica = game.sound("audioNivel1y2.mp3")
 
     method activarNivel() {
+        musicaPantallas.detener("")
         game.addVisual(self.meta())
         game.addVisual(new CartelControles(image = self.imagenControles()))
         musica.play()
@@ -22,9 +23,9 @@ class Nivel inherits Visual {
 
     method image()
 
-    method validarFinal()
+    method validarFinal() {}
 
-    method siguiente(){
+    method siguiente() {
         self.validarFinal()
         return
     }
@@ -38,7 +39,7 @@ class Nivel inherits Visual {
 
     method buscarEn(posicion) { } // para el uso de la tecla b
 
-    method ahuyentar() { } // para el uso de tecla f
+    method usarFacon() { } // para el uso de tecla f
 
     method recargarMate() { } // para el uso de tecla r
 
@@ -64,7 +65,7 @@ object nivel1 inherits Nivel { // pastizal
     override method activarNivel() {
 	    factoryArbustos.crear()
         game.addVisual(mate)
-        config.inventario()
+        config.slot()
         super()
     }
 
@@ -74,7 +75,8 @@ object nivel1 inherits Nivel { // pastizal
 
     override method validarFinal(){
         if( morral.cantidadIngredientes() < 3 ) {
-            self.error( "Me faltan ingredientes" )
+            game.say(personaje,  "Me faltan ingredientes" )
+            self.error("")
         }
     }
 
@@ -92,7 +94,7 @@ object nivel1 inherits Nivel { // pastizal
         super()
     }
 
-    override method buscarEn(posicion) { // tecla b
+    override method buscarEn(posicion) { // tecla b 
         personaje.buscarEn(posicion)
     }
 
@@ -106,16 +108,20 @@ object nivel1 inherits Nivel { // pastizal
 object nivel2 inherits Nivel { // campo con caminos
     override method activarNivel() {
         lago.desactivar()
-
         game.addVisual(mate)
-
         self.reiniciarEnemigos()
-
         self.persecuciónAPersonaje()
-        config.inventario()
+        config.slot()
         super() 
-
         lago.activar()
+    }
+
+    method reiniciarEnemigos() {
+        pampero.position(game.at(15,15))
+        lobizón.position(game.at(20, 20))
+
+        game.addVisual(pampero)
+        game.addVisual(lobizón)
     }
 
     method reiniciarEnemigos() {
@@ -137,7 +143,8 @@ object nivel2 inherits Nivel { // campo con caminos
 
     override method validarFinal(){
         if( game.hasVisual(lobizón) ){ 
-            self.error( "Todavía tengo que eliminar al lobizón" ) // "Tengo que llegar al pueblo sano y salvo"
+            game.say(personaje, "Tengo que ahuyentar al lobizón" )
+            self.error("")
         }
     }
 
@@ -155,7 +162,14 @@ object nivel2 inherits Nivel { // campo con caminos
         super()
     }
 
-    override method ahuyentar() { // tecla f
+    override method prepararPersonaje() {
+        if(personaje.perdio()) {
+            super()
+            personaje.restaurarEstado()
+        }
+    }
+
+    override method usarFacon() { // tecla f
         personaje.usarFacon()
     }
 
@@ -166,13 +180,12 @@ object nivel2 inherits Nivel { // campo con caminos
 }
 
 object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
+    var ingredientesInicio = []
+
     override method activarNivel() {
-        config.inventario()
-
+        config.slot()
         game.addVisual(mate)
-
         super()
-
         self.parejas()
     }
 
@@ -191,12 +204,6 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         return "fondoNivel3.png"
     }
 
-    override method validarFinal() {
-        if ( personaje.vida() <= 0 ) {  // Me falta definir la condicion del nivel 3 REVISAR !
-            self.error( "Tengo que llegar a la cocina si o si" )
-        }
-    }
-
     override method siguiente() {
         super()
         return finDelJuego
@@ -212,7 +219,16 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         super()
     }
 
-    override method ahuyentar() { // tecla f
+    override method prepararPersonaje() {
+        if(personaje.perdio()) {
+            super()
+            morral.cargarIngredientes(ingredientesInicio)
+        } else {
+            ingredientesInicio = personaje.inventario().copy()
+        }
+    }
+
+    override method usarFacon() { // tecla f
         personaje.usarFacon()
     }
 
@@ -223,14 +239,6 @@ class Meta inherits Colisionable{
     var property position = game.at(23, 7)
     
     method image() = "meta.png" 
-
-    /* RESUELTO
-    Implementar la colision en Jacinta unicamente, "chocar" los que no tengan colision no hacen nada, los que si "interactuarCon"
-    Hay una clase colisionables: Meta, Lobi, Pampeano al "chocar" deben usar "interactuarCon"
-    En todos los objetos visuales que puedan conlisionar con Jacinta deben entender el mensaje "chocar"
-    meta hereda de la clase "colisionable", y esta hereda de la clase "visual" 
-    La clase visual tiene el metodo "chocar" que no hace nada
-    */
     override method interactuarCon(personaje) { 
         nivelManager.actualizarEscena()
     } 
@@ -245,6 +253,15 @@ object metaNivel2 inherits Meta {
 object metaNivel3 inherits Meta {
     override method position() = game.at(13, 21)
     override method image() = "meta2.png"
+
+    override method interactuarCon(personaje) { 
+        if(personaje.cantidadIngredientes() > 1) {
+            personaje.dejarIngrediente()
+        } else {
+            personaje.dejarIngrediente()
+            nivelManager.actualizarEscena()
+        }
+    }
 }
 
 class Pantalla {
@@ -252,10 +269,12 @@ class Pantalla {
     method position() = game.origin()
     method siguiente()
     method iniciar() {
+        musicaPantallas.iniciar(self.nombreMusica())
         nivelManager.iniciarPantalla()
     } 
     method validarFinal() {}
     method pararMusica() {}
+    method nombreMusica() = "audioIntro.mp3"
 }
 
 object intro inherits Pantalla {
@@ -286,20 +305,48 @@ object introNivel3 inherits Pantalla {
 object gameOver inherits Pantalla {
     var property nivelAnterior = nivel1
 
-    override method image() = "gameover.png"
+    override method image() = "gameOver.png"
     override method siguiente() = nivelAnterior
+    override method nombreMusica() = "audioGameOver.mp3"
 }
 object finDelJuego inherits Pantalla {
     override method image() = "gameWin.png"
     override method siguiente() = creditos
+    override method nombreMusica() = "audioWin.mp3"
 }
 
 object creditos inherits Pantalla {
     override method image() = "creditos.png"
     override method siguiente() = nivel1
+    override method nombreMusica() = "audioWin.mp3"
 }
 
 class CartelControles {
     const property image
     method position() = game.at(20, 24)
+}
+
+object musicaPantallas {
+    var musica = null
+    var nombreMusica = ""
+    var sonando = false
+
+    method iniciar(_nombreMusica) {
+        if (not sonando or nombreMusica != _nombreMusica) {
+            self.detener(_nombreMusica)
+            nombreMusica = _nombreMusica
+            musica = game.sound(nombreMusica)
+            musica.shouldLoop(true)
+            musica.play()
+            sonando = true
+        }
+    }
+
+    method detener(_nombreMusica) {
+        if (sonando and nombreMusica != _nombreMusica) {
+            musica.stop()
+            sonando = false
+            nombreMusica = ""
+        }
+    }
 }

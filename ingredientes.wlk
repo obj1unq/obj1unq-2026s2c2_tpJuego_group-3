@@ -1,4 +1,4 @@
-import inventario.*
+import slot-y-morral.*
 
 class Ingrediente {
     const arbusto

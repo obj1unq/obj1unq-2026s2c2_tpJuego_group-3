@@ -7,7 +7,7 @@ import ingredientes.*
 // NIVEL 1
 class Arbusto inherits Visual {
     var property position
-    const tipo 
+    const property tipo 
     var property contenido = null // yarará, vacío o ingrediente, se setean despues del new
 
     method image() {

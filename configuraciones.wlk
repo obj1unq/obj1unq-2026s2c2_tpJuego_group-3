@@ -2,7 +2,7 @@ import nivelManager.*
 import wollok.game.*
 import personaje.*
 import direcciones.*
-import inventario.*
+import slot-y-morral.*
 import niveles.*
 import vidas-y-mate.*
 
@@ -22,14 +22,14 @@ object config {
 
     	keyboard.t().onPressDo( { jacinta.tomarMate() } )     
     	keyboard.b().onPressDo( { jacinta.intentarBuscarEn( jacinta.position() ) } )
-		keyboard.f().onPressDo( { jacinta.intentarAhuyentar() } )
+		keyboard.f().onPressDo( { jacinta.intentarUsarFacon() } )
     	keyboard.r().onPressDo( { jacinta.intentarRecargarMate() } )
 	}
 
-	method inventario() {
-		const slot1 = new Inventario(position = game.at(10, game.height()-2), numeroDeSlot = 0, personaje = jacinta)
-		const slot2 = new Inventario(position = game.at(12, game.height()-2), numeroDeSlot = 1, personaje = jacinta)
-		const slot3 = new Inventario(position = game.at(14, game.height()-2), numeroDeSlot = 2, personaje = jacinta)
+	method slot() {
+		const slot1 = new Slot( position = game.at(10, game.height()-2), numeroDeSlot = 0, personaje = jacinta )
+		const slot2 = new Slot( position = game.at(12, game.height()-2), numeroDeSlot = 1, personaje = jacinta )
+		const slot3 = new Slot( position = game.at(14, game.height()-2), numeroDeSlot = 2, personaje = jacinta )
 		game.addVisual(slot1)
 		game.addVisual(slot2)
 		game.addVisual(slot3)
