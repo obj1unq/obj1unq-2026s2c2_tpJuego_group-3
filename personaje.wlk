@@ -18,7 +18,7 @@ object jacinta inherits Visual {
 
   var últimaDirección = abajo
 
-  var estadoMovimiento = normal
+  var property estadoMovimiento = normal
 
   var tieneFacon = false 
 

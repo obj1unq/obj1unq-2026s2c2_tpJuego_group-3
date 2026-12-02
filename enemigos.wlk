@@ -27,7 +27,7 @@ class Yarará inherits Colisionable {
 
     method desaparecer() {
       if (game.hasVisual(self)){
-        game.sound("audioYarara.mp3").play()
+        // game.sound("audioYarara.mp3").play()
         game.removeVisual(self)
       }
     }
