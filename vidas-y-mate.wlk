@@ -38,10 +38,6 @@ object mate {
         return estado.imagen()
     }
 
-    method puedeUsarse() {
-        return estado.sePuedeUsar()
-    }
-
     method serTomadoPor(personaje) { //SE CAMBIO PARA POLIMORFISMO
         estado.serTomadoPor(self, personaje)
     }
