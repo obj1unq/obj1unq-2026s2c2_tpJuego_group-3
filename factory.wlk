@@ -44,8 +44,6 @@ object factoryArbustos{
             constructorYarara, constructorYarara, constructorVacio, constructorCebolla, constructorCalabaza, constructorChoclo, constructorPapa, constructorVacio, constructorYarara, constructorVacio, constructorYarara, constructorVacio
         ]
 
-        //const posibleContenidoMezclado = contenido.randomized() 
-
         contenidos.forEach( { contenido => 
             const arbusto = new Arbusto( 
                     position = generadorDeAleatoriedad.posicionAleatoria(),

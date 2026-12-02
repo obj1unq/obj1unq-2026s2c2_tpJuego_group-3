@@ -17,18 +17,17 @@ class Yarará inherits Colisionable {
           game.addVisual(self)
           game.removeVisual(jacinta)
           game.addVisual(jacinta)
-          game.sound("audioYarara.mp3").play()
+          game.sound( "audioYarara.mp3" ).play()
           personaje.recibirDanio()
           game.say( personaje, "¡Ay! me picó una yarará" )
           personaje.serEmpujada()
-          arbusto.contenido(new Vacío( arbusto = arbusto ))
-          game.schedule(1000, {self.desaparecer()})
+          arbusto.contenido( new Vacío( arbusto = arbusto ) )
+          game.schedule( 1000, { self.desaparecer() } )
         }   
     }
 
     method desaparecer() {
       if (game.hasVisual(self)){
-        // game.sound("audioYarara.mp3").play()
         game.removeVisual(self)
       }
     }
@@ -41,14 +40,13 @@ object lobizón inherits Perseguidor( position = game.at(20, 20) ) {
     method image() = "lobizon.png"
 
     override method interactuarCon(personaje) {
-        game.sound("audioLobizon.mp3").play()
+        game.sound( "audioLobizon.mp3" ).play()
         if ( personaje.tieneFacon() ) {
-            game.say( self, "¡Grrggrrgrr!" )
-            self.desaparecer()
+          self.desaparecer()
         } else {
-            game.say( personaje, "¡Aia!" )
-            game.say( self, "¡Grrggrrgrr!" )
-            personaje.recibirDanio()
+          game.say( self, "¡Grrggrrgrr!" )
+          game.say( personaje, "¡Aia!" )
+          personaje.recibirDanio()
         }
     }
 
@@ -57,7 +55,6 @@ object lobizón inherits Perseguidor( position = game.at(20, 20) ) {
         game.removeVisual(self)
     }
 }
-
 
 // NIVEL 3
 class ParejaDeBaile inherits Visual {
@@ -111,7 +108,7 @@ class Proyectil inherits Perseguidor {
       } else {
           game.removeTickEvent(nombreTick)
       }
-    })
+    } )
   }
 
   method lanzarse(nombreTick) {

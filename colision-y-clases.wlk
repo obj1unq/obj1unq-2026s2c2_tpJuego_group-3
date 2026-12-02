@@ -1,8 +1,6 @@
 import personaje.*
 class Visual {
-    method chocar(objeto) {
-
-    }
+    method chocar(objeto) { }
     method esUnArbusto() = false
 }
 
@@ -31,8 +29,8 @@ class Perseguidor inherits Colisionable {
     }
 
     method dirección(actual, obj) {
-        if (obj > actual) return 1
-        if (obj < actual) return -1
+        if ( obj > actual ) return 1
+        if ( obj < actual ) return -1
         return 0
     }
 }

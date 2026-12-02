@@ -1,11 +1,12 @@
 import personaje.*
+
 class Slot {
     const numeroDeSlot
     const property position
     const personaje
 
     method image() {
-        return "slot" + if(personaje.inventario().size() > numeroDeSlot){ 
+        return "slot" + if( personaje.inventario().size() > numeroDeSlot ){ 
             const ingrediente = personaje.inventario().get(numeroDeSlot)
             "-con-" + ingrediente.nombre() + ".png"
         } else {
@@ -24,8 +25,8 @@ object morral {
     }
 
     method validarAgregar() {
-        if(self.cantidadIngredientes() >= capacidadMaxima) {
-            game.sound("audioNoSePuede.mp3").play()
+        if( self.cantidadIngredientes() >= capacidadMaxima ) {
+            game.sound( "audioNoSePuede.mp3" ).play()
             game.say( jacinta, "¡No puedo llevar más ingredientes!" )
             self.error("")
         }
@@ -44,7 +45,7 @@ object morral {
     }
 
     method removerIngrediente() {
-        ingredientes.remove(ingredientes.first())
+        ingredientes.remove( ingredientes.first() )
     }
 
     method cargarIngredientes(unosIngredientes) {

@@ -37,8 +37,8 @@ object jacinta inherits Visual {
   method mover(dirección) {
     últimaDirección = dirección
     if ( not self.perdio() ) {             
-      game.sound("audioPaso.mp3").play()
-      position = estadoMovimiento.moverseHacia(dirección, self) 
+      game.sound( "audioPaso.mp3" ).play()
+      position = estadoMovimiento.moverseHacia( dirección, self ) 
     } 
   }
 
@@ -59,7 +59,7 @@ object jacinta inherits Visual {
   }
 
   method recibirDanio() {
-    vida = (vida - 1).max(0)
+    vida = ( vida - 1 ).max(0)
     vidas.actualizar(vida)
 
     if ( self.perdio() ) {
@@ -87,7 +87,7 @@ object jacinta inherits Visual {
 
   method validarCantidadVidas() {  
     if ( vida >= 3 ) {
-      game.sound("audioNoSePuede.mp3").play()
+      game.sound( "audioNoSePuede.mp3" ).play()
       self.error( "No necesito tomar mate" )
     }
   }
@@ -116,7 +116,6 @@ object jacinta inherits Visual {
     vidas.actualizar(vida)
     mate.recargar()
   }
-
 
   // NIVEL 1 - ARBUSTOS
   method intentarBuscarEn(posicion) {
@@ -182,7 +181,7 @@ object jacinta inherits Visual {
 
   method usarFacon() {
     tieneFacon = true
-    game.sound("audioFacon.mp3").play()
+    game.sound( "audioFacon.mp3" ).play()
     game.say( self, "Tomá" )
     self.guardarFacon()
   }
@@ -201,12 +200,12 @@ object jacinta inherits Visual {
 // ESTADOS DE MOVIMIENTO JACINTA
 object mareada {
   method moverseHacia(dirección, personaje) {
-    return dirección.opuesta().siguiente(personaje.position())
+    return dirección.opuesta().siguiente( personaje.position() )
   }
 }
 
 object normal {
   method moverseHacia(dirección, personaje) {
-    return dirección.siguiente(personaje.position())
+    return dirección.siguiente( personaje.position() )
   }
 } 

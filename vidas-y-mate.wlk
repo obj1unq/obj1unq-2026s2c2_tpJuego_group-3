@@ -38,7 +38,7 @@ object mate {
         return estado.imagen()
     }
 
-    method serTomadoPor(personaje) { //SE CAMBIO PARA POLIMORFISMO
+    method serTomadoPor(personaje) { 
         estado.serTomadoPor(self, personaje)
     }
 
@@ -46,12 +46,12 @@ object mate {
         estado = cargado
     }
 
-    method descargar() { //NUEVO METODO PARA POLIMORFISMO
+    method descargar() {  
         estado = descargado
         game.sound("audioTomarMate.mp3").play()
     }
 
-    method serRecargadoEn(posicion, personaje) {  //SE CAMBIO PARA POLIMORFISMO
+    method serRecargadoEn(posicion, personaje) { 
         if( lago.contiene(posicion) ) {
             estado.recargar(self, personaje)
         } else {
@@ -67,7 +67,7 @@ object cargado {
         return "mate.png"
     }
     
-    method serTomadoPor(unMate, personaje) { // POLIMORFISMO
+    method serTomadoPor(unMate, personaje) {  
         personaje.recibirVidaExtra()
         unMate.descargar()
         game.say( personaje, "¡Qué rico el mate!" )
@@ -84,14 +84,14 @@ object descargado {
         return "mate-inactivo.png"
     }
 
-    method serTomadoPor(unMate, personaje) { // POLIMORFISMO
-        game.sound("audioNoSePuede.mp3").play()
+    method serTomadoPor(unMate, personaje) { 
+        game.sound( "audioNoSePuede.mp3" ).play()
         self.error( "¡Se me terminó el mate che!" )
     }
 
     method recargar(mate, personaje) {
         mate.recargar()
-        game.sound("audioRecargarMate.mp3").play()
+        game.sound( "audioRecargarMate.mp3" ).play()
         game.say( personaje, "¡Genial, recargué el mate!" )
     }
 }

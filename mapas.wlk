@@ -1,18 +1,14 @@
 // transitable
 object _ {
-
     method esTransitable() = true
 }
 
 // bloqueado
 object x {
-
     method esTransitable() = false 
 }
 
-
 class Mapa {
-
     const dibujo
 
     method matriz() {
@@ -22,8 +18,6 @@ class Mapa {
     method puedePisarse(position) {
         return dibujo.get(position.y()).get(position.x()).esTransitable()
     }
-
-
 }
 
 object mapaNivel1 inherits Mapa (dibujo = [
@@ -55,16 +49,14 @@ object mapaNivel1 inherits Mapa (dibujo = [
     [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
 ].reverse()) {}
 
-
-
 object mapaNivel2 inherits Mapa (dibujo = [
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [x,x,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
-        [x,_,_,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
-        [_,_,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
+        [x,_,_,x,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
+        [_,_,x,x,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [_,_,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [_,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [_,_,x,x,x,_,_,x,x,x,_,_,_,x,x,x,x,x,x,_,_,_,_,_,_,x],
@@ -85,9 +77,6 @@ object mapaNivel2 inherits Mapa (dibujo = [
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x]
     ].reverse()) {}
-
-
-
 
 object mapaNivel3 inherits Mapa (dibujo = [
     [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],

@@ -1,9 +1,12 @@
 import configuraciones.*
 import nivelManager.*
+import niveles.*
+
 program Jacinta {
 	config.configurarEscenario()
 	
-	nivelManager.iniciarPantalla()
+	intro.iniciar()
+	//nivelManager.iniciarPantalla()
 
 	game.start()
 }

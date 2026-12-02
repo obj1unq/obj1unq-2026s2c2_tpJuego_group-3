@@ -30,7 +30,7 @@ class Arbusto inherits Visual {
 }
 
 class TipoArbusto {
-    var property morfología // "floresRosas" o "floresAmarillas"
+    var property morfología
     var property estado = "simple"
 
     method cuerpo() {
@@ -44,7 +44,7 @@ class Vacío {
   method position() = arbusto.position()
 
   method interactuarCon(personaje) {
-    game.sound("audioHojas.mp3").play()
+    game.sound( "audioHojas.mp3" ).play()
     game.say( personaje, "¡Qué lástima che! acá solo hay yuyo" )
   }
 }
@@ -54,7 +54,7 @@ object pampero inherits Perseguidor( position = game.at(15,15) ) {
   method image() = "pampero.png"
 
   override method interactuarCon(personaje) {
-    game.sound("audioPampero.mp3").play()
+    game.sound( "audioPampero.mp3" ).play()
     game.say( personaje, "¡Ay virgencita! ¡Se me dio vuelta el mundo!" )
     personaje.marearse()
     self.aparecerEnUnLugarAleatorio()

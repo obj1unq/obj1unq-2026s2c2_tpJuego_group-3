@@ -27,13 +27,13 @@ object nivelManager {
 
         const personaje = escenaActual.personaje()
 
-        if (game.hasVisual(personaje)) {
+        if ( game.hasVisual(personaje) ) {
             game.removeVisual(personaje)
         }
 
         escenaActual.agregarPersonaje()
 
-        game.onCollideDo(jacinta, { objeto => objeto.chocar(jacinta)} )
+        game.onCollideDo( jacinta, { objeto => objeto.chocar(jacinta) } )
     }
 
     method actualizarEscena() {

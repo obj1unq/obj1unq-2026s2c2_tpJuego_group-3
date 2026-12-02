@@ -21,15 +21,17 @@ Doña Jacinta es una chinita[^1] de la pampa bonaerense que tiene la tarea de co
 
 ## Reglas de Juego / Instrucciones
 ### Teclas:
-- flecha ↑: mover hacía arriba.
-- flecha ↓: mover hacía abajo.
-- flecha ←: mover hacía la izquierda.
-- flecha →: mover hacía la derecha.
+- <kbd>↑</kbd> mover hacía arriba.
+- <kbd>↓</kbd> mover hacía abajo.
+- <kbd>←</kbd> mover hacía la izquierda.
+- <kbd>→</kbd> mover hacía la derecha.
 
-- b: buscar ingrediente en el pastizal.
-- t: toma mate.
-- r: recargar mate.
-- f: usar facón (defenderse).
+- <kbd>space</kbd> para continuar.
+
+- <kbd>b</kbd> buscar ingrediente.
+- <kbd>t</kbd> toma mate (aumentar vida).
+- <kbd>r</kbd> recargar mate (recargar vida).
+- <kbd>f</kbd> usar facón (defenderse).
 
 ## Primer nivel:
 Jacinta tiene que recorrer el campo buscando los ingredientes necesarios para cocinar el locro. Sin embargo, debe tener cuidado: una yarará se encuentra entre los pastizales.

@@ -12,12 +12,12 @@ import mapas.*
 class Nivel inherits Visual {
     var property personaje = jacinta
     var property position = game.origin()
-    const musica = game.sound("audioNivel1y2.mp3")
+    const musica = game.sound( "audioNivel1y2.mp3" )
 
     method activarNivel() {
         musicaPantallas.detener("")
-        game.addVisual(self.meta())
-        game.addVisual(new CartelControles(image = self.imagenControles()))
+        game.addVisual( self.meta() )
+        game.addVisual( new CartelControles( image = self.imagenControles() ) )
         musica.play()
     }
 
@@ -27,8 +27,10 @@ class Nivel inherits Visual {
 
     method siguiente() {
         self.validarFinal()
-        return
+        return self.siguienteNivel()
     }
+
+    method siguienteNivel()
 
     method meta()
 
@@ -43,7 +45,7 @@ class Nivel inherits Visual {
 
     method recargarMate() { } // para el uso de tecla r
 
-    method iniciar(){
+    method iniciar() {
         nivelManager.iniciarNivel()
     }
 
@@ -64,9 +66,6 @@ class Nivel inherits Visual {
     method puedePisarse(posicion) {
         return self.mapa().puedePisarse(posicion)
     }
-
-    
-
 }
 
 object nivel1 inherits Nivel { // pastizal
@@ -83,14 +82,9 @@ object nivel1 inherits Nivel { // pastizal
 
     override method validarFinal(){
         if( personaje.cantidadIngredientes() < 3 ) {
-            game.say(personaje,  "Me faltan ingredientes" )
+            game.say( personaje,  "Me faltan ingredientes" ) // personaje.error("Me faltan ingredientes")
             self.error("")
         }
-    }
-
-    override method siguiente(){
-        super()
-        return introNivel2
     }
 
     override method meta() {
@@ -98,7 +92,7 @@ object nivel1 inherits Nivel { // pastizal
     }
 
     override method agregarPersonaje() {
-        personaje.position(game.origin()) 
+        personaje.position( game.origin() ) 
         super()
     }
 
@@ -115,6 +109,10 @@ object nivel1 inherits Nivel { // pastizal
     override method mapa(){
         return mapaNivel1
     }
+
+    override method siguienteNivel() {
+        return introNivel2
+    }
 }
 
 object nivel2 inherits Nivel { // campo con caminos
@@ -129,8 +127,8 @@ object nivel2 inherits Nivel { // campo con caminos
     }
 
     method reiniciarEnemigos() {
-        pampero.position(game.at(15,15))
-        lobizón.position(game.at(20, 20))
+        pampero.position( game.at(15,15) )
+        lobizón.position( game.at(20, 20) )
 
         game.addVisual(pampero)
         game.addVisual(lobizón)
@@ -147,14 +145,9 @@ object nivel2 inherits Nivel { // campo con caminos
 
     override method validarFinal(){
         if( game.hasVisual(lobizón) ){ 
-            game.say(personaje, "Tengo que ahuyentar al lobizón" )
+            game.say( personaje, "Tengo que ahuyentar al lobizón" )
             self.error("")
         }
-    }
-
-    override method siguiente() {
-        super()
-        return introNivel3
     }
 
     override method meta() {
@@ -162,12 +155,12 @@ object nivel2 inherits Nivel { // campo con caminos
     }
 
     override method agregarPersonaje() {
-        personaje.position(game.at(2, 21)) 
+        personaje.position( game.at(2, 21) ) 
         super()
     }
 
     override method prepararPersonaje() {
-        if(personaje.perdio()) {
+        if( personaje.perdio() ) {
             super()
             personaje.restaurarEstado()
         }
@@ -185,9 +178,13 @@ object nivel2 inherits Nivel { // campo con caminos
     override method mapa(){
         return mapaNivel2
     }
+
+    override method siguienteNivel() {
+      return introNivel3
+    }
 }
 
-object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
+object nivel3 inherits Nivel( musica = game.sound( "audioNivel3.mp3" ) ) { // peña
     var ingredientesInicio = []
 
     override method activarNivel() {
@@ -212,23 +209,18 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         return "fondoNivel3.png"
     }
 
-    override method siguiente() {
-        super()
-        return finDelJuego
-    }
-
     override method meta() {
         return metaNivel3
     }
 
     override method agregarPersonaje() {
-        personaje.position(game.at(12, 1)) 
+        personaje.position( game.at(12, 1) ) 
         personaje.restaurarEstado()
         super()
     }
 
     override method prepararPersonaje() {
-        if(personaje.perdio()) {
+        if( personaje.perdio() ) {
             super()
             personaje.cargarIngredientes(ingredientesInicio)
         } else {
@@ -244,6 +236,10 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
 
     override method mapa(){
         return mapaNivel3
+    }
+
+    override method siguienteNivel() {
+      return finDelJuego
     }
 }
 
@@ -267,26 +263,31 @@ object metaNivel3 inherits Meta {
     override method image() = "meta2.png"
 
     override method interactuarCon(personaje) { 
-        if(personaje.cantidadIngredientes() > 1) {
-            personaje.dejarIngrediente()
-        } else {
-            personaje.dejarIngrediente()
-            nivelManager.actualizarEscena()
+        personaje.dejarIngrediente()
+        if( personaje.cantidadIngredientes() <= 1 ) {
+            super(personaje)
         }
     }
 }
 
 class Pantalla {
     method image()
+
     method position() = game.origin()
+
     method siguiente()
+
     method iniciar() {
-        musicaPantallas.iniciar(self.nombreMusica())
+        musicaPantallas.iniciar( self.nombreMusica() )
         nivelManager.iniciarPantalla()
     } 
     method validarFinal() {}
+
     method pararMusica() {}
+
     method nombreMusica() = "audioIntro.mp3"
+
+    method puedePisarse(position) = true 
 }
 
 object intro inherits Pantalla {
@@ -344,7 +345,7 @@ object musicaPantallas {
     var sonando = false
 
     method iniciar(_nombreMusica) {
-        if (not sonando or nombreMusica != _nombreMusica) {
+        if ( not sonando or nombreMusica != _nombreMusica ) {
             self.detener(_nombreMusica)
             nombreMusica = _nombreMusica
             musica = game.sound(nombreMusica)
@@ -355,7 +356,7 @@ object musicaPantallas {
     }
 
     method detener(_nombreMusica) {
-        if (sonando and nombreMusica != _nombreMusica) {
+        if ( sonando and nombreMusica != _nombreMusica ) {
             musica.stop()
             sonando = false
             nombreMusica = ""

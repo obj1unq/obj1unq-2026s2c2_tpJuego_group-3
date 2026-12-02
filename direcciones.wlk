@@ -12,7 +12,7 @@ object mapa {
         return position.x().between( 0, game.width() -1 ) and position.y().between( 0, game.height() -1 )
     }
 
-    method validarTransitable(position) {  //agregado para matriz
+    method validarTransitable(position) { 
         if ( not nivelManager.escenaActual().puedePisarse(position) ) {
             self.error( position.toString() + "esta bloqueado" )
         }
@@ -23,7 +23,7 @@ object arriba {
     method siguiente(position) {
         const nuevaPosition = position.up(1) 
         mapa.validarDentro(nuevaPosition)
-        mapa.validarTransitable(nuevaPosition)   //agregue la validacion matriz
+        mapa.validarTransitable(nuevaPosition)  
         return nuevaPosition
     }
     

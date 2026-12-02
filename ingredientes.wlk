@@ -11,7 +11,7 @@ class Ingrediente {
 
     method interactuarCon(personaje) {
         personaje.agregarIngrediente(self)
-        game.sound("audioItemPickUp.mp3").play()
+        game.sound( "audioItemPickUp.mp3" ).play()
         game.say( personaje, "¡Genial! encontré " + self.nombre() )
         arbusto.marcarIngredienteRecolectado()
     }
@@ -47,7 +47,7 @@ class Recolectado {
     method position() = arbusto.position() 
 
     method interactuarCon(personaje) {
-        game.sound("audioNoSePuede.mp3").play()
+        game.sound( "audioNoSePuede.mp3" ).play()
         game.say( personaje, "Ya recolecté el ingrediente" )
     }
 }

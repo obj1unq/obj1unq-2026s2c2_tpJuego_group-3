@@ -20,6 +20,7 @@ describe "nivel 1" {
     nivelManager.escenaActual(nivel1)
     jacinta.position( game.at(5, 5) )
   }
+
   const slot1 = new Slot( position = game.at(10, 24), numeroDeSlot = 0, personaje = jacinta )
   const slot2 = new Slot( position = game.at(12, game.height()-2), numeroDeSlot = 1, personaje = jacinta )
 	const slot3 = new Slot( position = game.at(14, game.height()-2), numeroDeSlot = 2, personaje = jacinta )
@@ -149,6 +150,7 @@ describe "nivel 2" {
     nivel2.activarNivel()
     jacinta.position( game.at(14, 5) )
   }
+
   const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
   
   const papa = new Papa( arbusto = arbustoFloresRosas )
@@ -207,7 +209,6 @@ describe "nivel 2" {
     jacinta.position( game.at(13, 15) )
     pampero.position( game.at(13, 15) )
     pampero.interactuarCon(jacinta)
-
     assert.equals( mareada, jacinta.estadoMovimiento() )
   }
 
@@ -219,8 +220,8 @@ describe "nivel 2" {
     assert.equals( "mate-inactivo.png", mate.image() ) // el mate sigue descargado porque jacinta no estaba en el lago
   }
 
-  test "Jacinta no puede pasar de nivel 2 porque no mato al lobizón" {
-    morral.agregarIngrediente(calabaza) //Tiene todos los ingredientes
+  test "jacinta no puede pasar de nivel 2 porque no mato al lobizón" {
+    morral.agregarIngrediente(calabaza) // tiene todos los ingredientes
     morral.agregarIngrediente(papa)
     morral.agregarIngrediente(choclo)
 
@@ -235,6 +236,7 @@ describe "nivel 3" {
     nivelManager.escenaActual(nivel3)
     jacinta.position( game.at(5, 5) )
   }
+
   const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
 
   const papa = new Papa( arbusto = arbustoFloresRosas )
@@ -255,29 +257,28 @@ describe "nivel 3" {
     assert.equals( game.at(5, 11), pareja2.position() ) // la pareja no puede subir mas alla de la posicion y = 11
   }
 
-  test "No se puede terminar el nivel 3 hasta no dejar todos los ingredientes en la olla" {
+  test "no se puede terminar el nivel 3 hasta no dejar todos los ingredientes en la olla" {
     nivel3.activarNivel()
     morral.agregarIngrediente(calabaza)
     morral.agregarIngrediente(papa)
     morral.agregarIngrediente(choclo)
-    nivelManager.escenaActual(nivel3) // Asegura que el manager esté en el nivel 3
+    nivelManager.escenaActual(nivel3) // asegura que el manager esté en el nivel 3
 
     // 1er ingrediente entregado
     metaNivel3.interactuarCon(jacinta)
-    assert.equals(2, jacinta.cantidadIngredientes())
-    assert.equals(nivel3, nivelManager.escenaActual()) // Sigue en nivel 3
+    assert.equals( 2, jacinta.cantidadIngredientes() )
+    assert.equals( nivel3, nivelManager.escenaActual() ) // sigue en nivel 3
 
     // 2do ingrediente entregado
     metaNivel3.interactuarCon(jacinta)
-    assert.equals(1, jacinta.cantidadIngredientes())
-    assert.equals(nivel3, nivelManager.escenaActual()) // Sigue en nivel 3
+    assert.equals( 1, jacinta.cantidadIngredientes() )
+    assert.equals( nivel3, nivelManager.escenaActual() ) // sigue en nivel 3
 
     // 3er y último ingrediente entregado -> gana el juego
     metaNivel3.interactuarCon(jacinta)
-    assert.equals([], jacinta.inventario())
-    assert.equals(finDelJuego, nivelManager.escenaActual())
+    assert.equals( [], jacinta.inventario() )
+    assert.equals( finDelJuego, nivelManager.escenaActual() )
   }
-  
 }
 
 describe "nivel manager y niveles" {
@@ -289,72 +290,71 @@ describe "nivel manager y niveles" {
     jacinta.reiniciarEstado()
     morral.vaciarMorral()
   }
+
   const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
   
   const papa = new Papa( arbusto = arbustoFloresRosas )
   const calabaza = new Calabaza( arbusto = arbustoFloresRosas )
   const choclo = new Choclo( arbusto = arbustoFloresRosas )
-  test "Inicia en la pantalla intro y avanza secuencialmente por las pantallas iniciales" {
-    assert.equals(intro, nivelManager.escenaActual())
+
+  test "inicia en la pantalla intro y avanza secuencialmente por las pantallas iniciales" {
+    assert.equals( intro, nivelManager.escenaActual() )
 
     nivelManager.actualizarEscena()
-    assert.equals(introControles, nivelManager.escenaActual())
+    assert.equals( introControles, nivelManager.escenaActual() )
 
     nivelManager.actualizarEscena()
-    assert.equals(introNivel1, nivelManager.escenaActual())
+    assert.equals( introNivel1, nivelManager.escenaActual() )
 
     nivelManager.actualizarEscena()
-    assert.equals(nivel1, nivelManager.escenaActual())
+    assert.equals( nivel1, nivelManager.escenaActual() )
   }
   
-  test "Permite avanzar del nivel 1 a introNivel2 cuando tiene 3 ingredientes" {
+  test "permite avanzar del nivel 1 a introNivel2 cuando tiene 3 ingredientes" {
     nivel1.activarNivel()
     nivelManager.escenaActual(nivel1)
     morral.agregarIngrediente(papa)
     morral.agregarIngrediente(calabaza)
     morral.agregarIngrediente(choclo)
     nivelManager.actualizarEscena()
-    assert.equals(introNivel2, nivelManager.escenaActual())
+    assert.equals( introNivel2, nivelManager.escenaActual() )
   }
-  test "No permite avanzar del nivel 2 si el lobizón sigue en pantalla" {
+  test "no permite avanzar del nivel 2 si el lobizón sigue en pantalla" {
     nivel2.activarNivel()
     nivelManager.escenaActual(nivel2)
 
-    assert.throwsException({ nivelManager.actualizarEscena() })
-    assert.equals(nivel2, nivelManager.escenaActual())
+    assert.throwsException( { nivelManager.actualizarEscena() } )
+    assert.equals( nivel2, nivelManager.escenaActual() )
   }
 
-  test "Al perder en el nivel 2 pasa a gameOver y luego reinicia en el mismo nivel 2" {
+  test "al perder en el nivel 2 pasa a gameOver y luego reinicia en el mismo nivel 2" {
     nivel2.activarNivel()
     nivelManager.escenaActual(nivel2)
 
-    // Jacinta pierde sus vidas
-    nivelManager.perder()
-    assert.equals(gameOver, nivelManager.escenaActual())
+    nivelManager.perder() // jacinta pierde sus vidas
+    assert.equals( gameOver, nivelManager.escenaActual() )
 
-    
     nivelManager.actualizarEscena()
-    assert.equals(nivel2, nivelManager.escenaActual())
+    assert.equals( nivel2, nivelManager.escenaActual() )
   }
 
-  test "Pasa de nivel 3 a finDelJuego, luego a creditos y reinicia en intro" {
+  test "pasa de nivel 3 a finDelJuego, luego a creditos y reinicia en intro" {
     nivel3.activarNivel()
     nivelManager.escenaActual(nivel3)
 
     nivelManager.actualizarEscena()
-    assert.equals(finDelJuego, nivelManager.escenaActual())
+    assert.equals( finDelJuego, nivelManager.escenaActual() )
 
     nivelManager.actualizarEscena()
-    assert.equals(creditos, nivelManager.escenaActual())
+    assert.equals( creditos, nivelManager.escenaActual() )
 
     nivelManager.actualizarEscena()
-    assert.equals(nivel1, nivelManager.escenaActual())
+    assert.equals( nivel1, nivelManager.escenaActual() )
   }
 }
 
 
 describe "matrices"{
-
   method initialize() {
     game.width(26)
     game.height(26)
