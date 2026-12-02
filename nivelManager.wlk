@@ -5,7 +5,7 @@ import configuraciones.*
 import vidas-y-mate.*
 
 object nivelManager {
-    var escenaActual = intro
+    var property escenaActual = intro
 
     method escenaActual() = escenaActual
 
