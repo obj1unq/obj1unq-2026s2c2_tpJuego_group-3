@@ -11,11 +11,13 @@ Doña Jacinta es una chinita[^1] de la pampa bonaerense que tiene la tarea de co
 
 ## Capturas
 #### Nivel 1
+![Nivel 1](assets/demostracionNivel1.png)
 
 #### Nivel 2
+![Nivel 2](assets/demostracionNivel2.png)
 
 #### Nivel 3
-
+![Nivel 3](assets/demostracionNivel3.png)
 
 ## Reglas de Juego / Instrucciones
 ### Teclas:
@@ -59,14 +61,13 @@ Jacinta tiene que vencer al lobizón y esquivar al pampero para llegar al pueblo
 - Lobizón[^3] (enemigo): al colisionar con Jacinta le resta vida. Esta situación requiere un método de defensa: jacinta  usa un facón para ello.
 
     ![Lobizón](assets/lobizon.png)
-    ![Lobizón](assets/lobizon-izquierda.png)
     
 - Pampero[^4] (obstáculo): al colisionar con Jacinta hace que se maree y se inviertan temporalmente los controles de movimiento (la tecla de arriba va hacia abajo y viceversa, la tecla izquierda va hacia derecha y viceversa).
 
     ![Pampero](assets/pampero.png)
 
 ## Tercer nivel:
-Jacinta tiene que atravesar la pista de baile esquivando los proyectiles que le lanzan las parejas que bailan chacarera. Puede usar el facón para defenderse. Ella tiene que llegar hasta la cocina. Si consigue llegar sin morir, gana.
+Jacinta tiene que atravesar la pista de baile esquivando los proyectiles que le lanzan las parejas que bailan chacarera. Puede usar el facón para defenderse. Ella tiene que llegar hasta la cocina y dejar los ingredientes ahi. Si consigue llegar sin morir, gana.
 
 ### Objetos con los que el personaje interactúa o colisiona:
 - Parejas de baile (enemigas): se mueven en patrones fijos.
