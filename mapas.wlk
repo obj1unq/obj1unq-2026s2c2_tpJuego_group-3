@@ -53,11 +53,7 @@ object mapaNivel1 inherits Mapa (dibujo = [
     [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_],
     [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_],
     [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
-].reverse()) {
-
-   
-
-}
+].reverse()) {}
 
 
 
@@ -88,11 +84,7 @@ object mapaNivel2 inherits Mapa (dibujo = [
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x],
         [x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x]
-    ].reverse())
-{
-
-  
-}
+    ].reverse()) {}
 
 
 
@@ -124,8 +116,4 @@ object mapaNivel3 inherits Mapa (dibujo = [
     [x,x,x,x,x,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,x,x,x,x,x],
     [x,x,x,x,x,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,x,x,x,x,x],
     [x,x,x,x,x,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,x,x,x,x,x]
-].reverse()) {
-
-  
-
-}
+].reverse()) {}

@@ -190,7 +190,7 @@ describe "matrices"{
     game.width(26)
     game.height(26)
     nivelManager.escenaActual(nivel3)
-    jacinta.position( game.at(0, 5) )
+    jacinta.position( game.at(0, 4) )
   }
 
   test "Es celda transitable"{    
@@ -203,7 +203,7 @@ describe "matrices"{
 
 test "Jacinta puede moverse a una posicion transitable" {
     jacinta.mover(arriba)
-    assert.equals( game.at(0, 6), jacinta.position() )
+    assert.equals( game.at(0, 5), jacinta.position() )
   }
 
   test "Jacinta no puede moverse a una posicion bloqueada" {
