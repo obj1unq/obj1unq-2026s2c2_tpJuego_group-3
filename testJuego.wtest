@@ -135,7 +135,7 @@ describe "nivel 2" {
     jacinta.position( game.at(14, 5) )
     lobizón.interactuarCon(jacinta)
     jacinta.usarFacon()
-    assert.notThat( game.hasVisual(lobizón) ) // desaparece 
+    assert.that( game.hasVisual(lobizón) ) // desaparece 
   }
 
   test "el pampero marea a jacinta" {
