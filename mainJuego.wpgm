@@ -1,5 +1,5 @@
 import configuraciones.*
-import inventario.*
+import slot-y-morral.*
 import wollok.game.*
 import personaje.*
 import direcciones.*

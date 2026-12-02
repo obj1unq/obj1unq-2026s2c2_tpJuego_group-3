@@ -1,7 +1,7 @@
 import wollok.game.*
 import personaje.*
 import direcciones.*
-import inventario.*
+import slot-y-morral.*
 import niveles.*
 import configuraciones.*
 import factory.*

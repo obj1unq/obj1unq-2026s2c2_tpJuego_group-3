@@ -1,5 +1,5 @@
 import personaje.*
-class Inventario {
+class Slot {
     const numeroDeSlot
     const property position
     const personaje
@@ -15,11 +15,7 @@ class Inventario {
 }
 
 object morral {
-    const ingredientes = []    // lo hice como lista porque entiendo que puede tener repetidos
-
-    method ingredientes() {
-        return ingredientes
-    }
+    const property ingredientes = []    // lo hice como lista porque entiendo que puede tener repetidos
     
     method agregarIngrediente(ingrediente) {
         ingredientes.add(ingrediente)

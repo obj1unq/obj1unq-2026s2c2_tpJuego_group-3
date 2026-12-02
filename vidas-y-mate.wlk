@@ -3,16 +3,15 @@ import wollok.game.*
 class IconoVida {
     const property position
 
-
     method image() {
         return "vida.png"
     }
 
     method actualizar(debeMostrarse) {
-        if (debeMostrarse and not game.hasVisual(self)) {
+        if ( debeMostrarse and not game.hasVisual(self) ) {
             game.addVisual(self)
         }
-        if (not debeMostrarse and game.hasVisual(self)) {
+        if ( not debeMostrarse and game.hasVisual(self) ) {
             game.removeVisual(self)
         }
     }
@@ -47,18 +46,17 @@ object mate {
         estado.serTomadoPor(self, personaje)
     }
 
-
     method recargar() {
         estado = cargado
     }
 
     method descargar() { //NUEVO METODO PARA POLIMORFISMO
         estado = descargado
-        game.sound("audioMate.mp3").play()
+        game.sound("audioTomarMate.mp3").play()
     }
 
     method serRecargadoEn(posicion, personaje) {  //SE CAMBIO PARA POLIMORFISMO
-        if(lago.contiene(posicion)) {
+        if( lago.contiene(posicion) ) {
             estado.recargar(self, personaje)
         } else {
             game.say( personaje, "Tengo que acercarme al lago para recargar el mate" )
@@ -72,11 +70,8 @@ object cargado {
     method imagen(){
         return "mate.png"
     }
-
-    //method sePuedeUsar(){
-    //    return true
-    //} Con el polimorfismo no hace falta este metodo
-    method serTomadoPor(unMate, personaje) { //NUEVO METODO PARA POLIMORFISMO
+    
+    method serTomadoPor(unMate, personaje) { // POLIMORFISMO
         personaje.recibirVidaExtra()
         unMate.descargar()
         game.say( personaje, "¡Qué rico el mate!" )
@@ -93,11 +88,7 @@ object descargado {
         return "mate-inactivo.png"
     }
 
-    //method sePuedeUsar(){
-    //    return false
-    //} Con el polimorfismo no hace falta este metodo
-
-    method serTomadoPor(unMate, personaje) { //NUEVO METODO PARA POLIMORFISMO
+    method serTomadoPor(unMate, personaje) { // POLIMORFISMO
         game.sound("audioNoSePuede.mp3").play()
         self.error( "¡Se me terminó el mate che!" )
     }
@@ -120,7 +111,7 @@ object lago {
         activo = false
     }
 
-    method contiene(position) {        // la posicion donde esta jacinta, si esta dentro del lago y el lago esta activo, devuelve true
+    method contiene(position) {
         return activo and 
                position.x().between(0, 1) and
                position.y().between(14, 19)

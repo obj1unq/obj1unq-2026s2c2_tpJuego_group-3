@@ -3,7 +3,7 @@ import personaje.*
 import factory.*
 import obstaculos.*
 import enemigos.*
-import inventario.*
+import slot-y-morral.*
 import vidas-y-mate.*
 import nivelManager.*
 import configuraciones.*
@@ -39,7 +39,7 @@ class Nivel inherits Visual {
 
     method buscarEn(posicion) { } // para el uso de la tecla b
 
-    method ahuyentar() { } // para el uso de tecla f
+    method usarFacon() { } // para el uso de tecla f
 
     method recargarMate() { } // para el uso de tecla r
 
@@ -94,7 +94,7 @@ object nivel1 inherits Nivel { // pastizal
         super()
     }
 
-    override method buscarEn(posicion) { // tecla b
+    override method buscarEn(posicion) { // tecla b 
         personaje.buscarEn(posicion)
     }
 
@@ -135,7 +135,7 @@ object nivel2 inherits Nivel { // campo con caminos
 
     override method validarFinal(){
         if( game.hasVisual(lobizón) ){ 
-            game.say(personaje,  "Tengo que ahuyentar al lobizón" )
+            game.say(personaje, "Tengo que ahuyentar al lobizón" )
             self.error("")
         }
     }
@@ -161,7 +161,7 @@ object nivel2 inherits Nivel { // campo con caminos
         }
     }
 
-    override method ahuyentar() { // tecla f
+    override method usarFacon() { // tecla f
         personaje.usarFacon()
     }
 
@@ -215,12 +215,12 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
         if(personaje.perdio()) {
             super()
             morral.cargarIngredientes(ingredientesInicio)
-        }else{
+        } else {
             ingredientesInicio = personaje.ingredientes().copy()
         }
     }
 
-    override method ahuyentar() { // tecla f
+    override method usarFacon() { // tecla f
         personaje.usarFacon()
     }
 
@@ -297,7 +297,7 @@ object introNivel3 inherits Pantalla {
 object gameOver inherits Pantalla {
     var property nivelAnterior = nivel1
 
-    override method image() = "gameover.png"
+    override method image() = "gameOver.png"
     override method siguiente() = nivelAnterior
     override method nombreMusica() = "audioGameOver.mp3"
 }
