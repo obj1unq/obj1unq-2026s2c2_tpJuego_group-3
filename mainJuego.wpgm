@@ -1,14 +1,5 @@
 import configuraciones.*
-import slot-y-morral.*
-import wollok.game.*
-import personaje.*
-import direcciones.*
-import obstaculos.*
-import enemigos.*
-import vidas-y-mate.*
 import nivelManager.*
-import niveles.*
-
 program Jacinta {
 	config.configurarEscenario()
 	

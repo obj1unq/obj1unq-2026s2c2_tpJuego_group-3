@@ -3,7 +3,6 @@ import personaje.*
 import factory.*
 import obstaculos.*
 import enemigos.*
-import slot-y-morral.*
 import vidas-y-mate.*
 import nivelManager.*
 import configuraciones.*
@@ -74,7 +73,7 @@ object nivel1 inherits Nivel { // pastizal
     }
 
     override method validarFinal(){
-        if( morral.cantidadIngredientes() < 3 ) {
+        if( personaje.cantidadIngredientes() < 3 ) {
             game.say(personaje,  "Me faltan ingredientes" )
             self.error("")
         }
@@ -214,7 +213,7 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
     override method prepararPersonaje() {
         if(personaje.perdio()) {
             super()
-            morral.cargarIngredientes(ingredientesInicio)
+            personaje.cargarIngredientes(ingredientesInicio)
         } else {
             ingredientesInicio = personaje.inventario().copy()
         }
