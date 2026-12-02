@@ -1,4 +1,4 @@
-import mainJuego.*
+import wollok.game.*
 import colision-y-clases.*
 import configuraciones.*
 import direcciones.*
@@ -20,12 +20,16 @@ describe "nivel 1" {
     jacinta.position( game.at(5, 5) )
   }
   const slot1 = new Slot( position = game.at(10, 24), numeroDeSlot = 0, personaje = jacinta )
+  const slot2 = new Slot( position = game.at(12, game.height()-2), numeroDeSlot = 1, personaje = jacinta )
+	const slot3 = new Slot( position = game.at(14, game.height()-2), numeroDeSlot = 2, personaje = jacinta )
   
   const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
   const arbustoFloresAmarillas = new Arbusto( position = game.at(10, 10), tipo = new TipoArbusto(morfología = "floresAmarillas"), contenido = null )
   
   const papa = new Papa( arbusto = arbustoFloresRosas )
   const calabaza = new Calabaza( arbusto = arbustoFloresRosas )
+  const choclo = new Choclo( arbusto = arbustoFloresRosas )
+  const cebolla = new Cebolla( arbusto = arbustoFloresRosas )
 
   const yarara = new Yarará( arbusto = arbustoFloresAmarillas )
 
@@ -43,6 +47,47 @@ describe "nivel 1" {
     assert.equals( 1, jacinta.cantidadIngredientes() )  // jacinta ahora tiene exactamente un ingrediente
     assert.equals( "buscado", arbustoFloresRosas.tipo().estado() ) 
     assert.equals( "slot-con-calabaza.png", slot1.image() ) // este ingrediente se ve en el slot del inventario
+  }
+
+  test "jacinta encuentra una cebolla y eso se refleja en el slot" {
+    arbustoFloresRosas.contenido(cebolla)
+    assert.equals( "slot-vacio.png", slot1.image() ) 
+    arbustoFloresRosas.serInspeccionadoPor(jacinta) 
+
+    assert.equals( 1, jacinta.cantidadIngredientes() )  
+    assert.equals( "buscado", arbustoFloresRosas.tipo().estado() ) 
+    assert.equals( "slot-con-cebolla.png", slot1.image() )
+  }
+
+  test "jacinta completa su morral y no puede agregar mas ingredientes" {
+    arbustoFloresRosas.contenido(calabaza)
+
+    assert.equals( "slot-vacio.png", slot1.image() ) 
+    assert.equals( "slot-vacio.png", slot2.image() ) 
+    assert.equals( "slot-vacio.png", slot3.image() ) 
+
+    arbustoFloresRosas.serInspeccionadoPor(jacinta) 
+
+    assert.equals( 1, jacinta.cantidadIngredientes() ) 
+    assert.equals( "buscado", arbustoFloresRosas.tipo().estado() ) 
+    assert.equals( "slot-con-calabaza.png", slot1.image() ) 
+
+    arbustoFloresRosas.contenido(papa)
+    arbustoFloresRosas.serInspeccionadoPor(jacinta)
+
+    assert.equals( 2, jacinta.cantidadIngredientes() )
+    assert.equals( "buscado", arbustoFloresRosas.tipo().estado() )
+    assert.equals( "slot-con-papa.png", slot2.image() )
+
+    arbustoFloresRosas.contenido(choclo)
+    arbustoFloresRosas.serInspeccionadoPor(jacinta)
+
+    assert.equals( 3, jacinta.cantidadIngredientes() )
+    assert.equals( "buscado", arbustoFloresRosas.tipo().estado() )
+    assert.equals( "slot-con-choclo.png", slot3.image() )
+
+    arbustoFloresRosas.contenido(cebolla)
+    assert.throwsException( { arbustoFloresRosas.serInspeccionadoPor(jacinta) } ) // no puede agregar mas ingredientes
   }
 
   test "jacinta busca en una posicion donde no hay un arbusto" {
@@ -86,6 +131,13 @@ describe "nivel 1" {
     assert.equals( 3, jacinta.vida() ) // ya tiene las 3 de vuelta
     assert.equals( "mate-inactivo.png", mate.image() ) // el mate cambia la imagen a b&n
   }
+
+  test "Jacinta no puede pasar de nivel si no tiene los 3 ingredientes" {
+    morral.vaciarMorral()
+    morral.agregarIngrediente(calabaza)
+    morral.agregarIngrediente(papa)
+    assert.throwsException( { nivel1.validarFinal() } )
+  }
 }
 
 describe "nivel 2" {
@@ -94,6 +146,11 @@ describe "nivel 2" {
     game.height(26)
     jacinta.position( game.at(5, 5) )
   }
+  const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
+  
+  const papa = new Papa( arbusto = arbustoFloresRosas )
+  const calabaza = new Calabaza( arbusto = arbustoFloresRosas )
+  const choclo = new Choclo( arbusto = arbustoFloresRosas )
 
   test "jacinta se marea" {
     jacinta.marearse()
@@ -113,7 +170,15 @@ describe "nivel 2" {
   }
 
   test "intenta recargar mate en el lago" {
-  
+    jacinta.position( game.at(0, 15) )
+    lago.activar()
+    mate.descargar() // para iniciar que el mate este descargado
+
+    assert.equals( "mate-inactivo.png", mate.image() ) // el mate cambia la imagen a b&n
+
+    jacinta.recargarMate()
+      
+    assert.equals( "mate.png", mate.image() ) // el mate cambia la imagen a color
   }
 
   test "lobizón gana" {
@@ -144,7 +209,20 @@ describe "nivel 2" {
   }
 
   test "intenta recargar mate lejos del lago" {
-    
+    jacinta.position( game.at(20, 20) )
+    mate.descargar()
+    assert.equals( "mate-inactivo.png", mate.image() )
+    jacinta.recargarMate()
+    assert.equals( "mate-inactivo.png", mate.image() ) // el mate sigue descargado porque jacinta no estaba en el lago
+  }
+
+  test "Jacinta no puede pasar de nivel 2 porque no mato al lobizón" {
+    morral.agregarIngrediente(calabaza) //Tiene todos los ingredientes
+    morral.agregarIngrediente(papa)
+    morral.agregarIngrediente(choclo)
+
+    game.addVisual(lobizón) // lobizón sigue vivo
+    assert.throwsException( { nivel2.validarFinal() } )
   }
 }
 
@@ -154,6 +232,11 @@ describe "nivel 3" {
     game.height(26)
     jacinta.position( game.at(5, 5) )
   }
+  const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
+
+  const papa = new Papa( arbusto = arbustoFloresRosas )
+  const calabaza = new Calabaza( arbusto = arbustoFloresRosas )
+  const choclo = new Choclo( arbusto = arbustoFloresRosas )
 
   const pareja1 = new ParejaDeBaile( imagen = "pareja1.gif", posicionX = 5, tipoProyectil = #{constructorAlpargata}, proyectilesMáximos = 2 )
   const pareja2 = new ParejaDeBaile( imagen = "pareja2.gif", posicionX = 5, tipoProyectil = #{constructorPañuelo}, proyectilesMáximos = 5 )
@@ -168,19 +251,68 @@ describe "nivel 3" {
     jacinta.position( game.at(12, 20) )
     assert.equals( game.at(5, 11), pareja2.position() ) // la pareja no puede subir mas alla de la posicion y = 11
   }
+
+  test "No se puede terminar el nivel 3 hasta no dejar todos los ingredientes en la olla" {
+    nivel3.activarNivel()
+    morral.agregarIngrediente(calabaza)
+    morral.agregarIngrediente(papa)
+    morral.agregarIngrediente(choclo)
+    nivelManager.escenaActual(nivel3) // Asegura que el manager esté en el nivel 3
+
+    // 1er ingrediente entregado
+    metaNivel3.interactuarCon(jacinta)
+    assert.equals(2, jacinta.cantidadIngredientes())
+    assert.equals(nivel3, nivelManager.escenaActual()) // Sigue en nivel 3
+
+    // 2do ingrediente entregado
+    metaNivel3.interactuarCon(jacinta)
+    assert.equals(1, jacinta.cantidadIngredientes())
+    assert.equals(nivel3, nivelManager.escenaActual()) // Sigue en nivel 3
+
+    // 3er y último ingrediente entregado -> gana el juego
+    metaNivel3.interactuarCon(jacinta)
+    assert.equals([], jacinta.inventario())
+    assert.equals(finDelJuego, nivelManager.escenaActual())
+  }
+  
 }
 
 describe "nivel manager y niveles" {
-    const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
-    const choclo = new Choclo( arbusto = arbustoFloresRosas )
-    const cebolla = new Cebolla( arbusto = arbustoFloresRosas )
+  method initialize() {
+    game.clear()
+    game.width(26)
+    game.height(26)
+    nivelManager.escenaActual(intro)
+    jacinta.reiniciarEstado()
+    morral.vaciarMorral()
+  }
+  const arbustoFloresRosas = new Arbusto( position = game.at(5, 5), tipo = new TipoArbusto( morfología = "floresRosas" ), contenido = null )
+  
+  const papa = new Papa( arbusto = arbustoFloresRosas )
+  const calabaza = new Calabaza( arbusto = arbustoFloresRosas )
+  const choclo = new Choclo( arbusto = arbustoFloresRosas )
+  test "Inicia en la pantalla intro y avanza secuencialmente por las pantallas iniciales" {
+    assert.equals(intro, nivelManager.escenaActual())
 
-    test "jacinta no puede pasar el nivel 1 si tiene menos de 3 ingredientes" {
-      morral.vaciarMorral()
-      morral.agregarIngrediente(choclo)
-      morral.agregarIngrediente(cebolla)
-      assert.throwsException( { nivel1.validarFinal() } )
-  }  
+    nivelManager.actualizarEscena()
+    assert.equals(introControles, nivelManager.escenaActual())
+
+    nivelManager.actualizarEscena()
+    assert.equals(introNivel1, nivelManager.escenaActual())
+
+    nivelManager.actualizarEscena()
+    assert.equals(nivel1, nivelManager.escenaActual())
+  }
+  
+  test "Permite avanzar del nivel 1 a introNivel2 cuando tiene 3 ingredientes" {
+    nivel1.activarNivel()
+    nivelManager.escenaActual(nivel1)
+    morral.agregarIngrediente(papa)
+    morral.agregarIngrediente(calabaza)
+    morral.agregarIngrediente(choclo)
+    nivelManager.actualizarEscena()
+    assert.equals(introNivel2, nivelManager.escenaActual())
+  }
 }
 
 
