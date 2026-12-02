@@ -1,10 +1,7 @@
 import wollok.game.*
 import personaje.*
-import direcciones.*
-import slot-y-morral.*
 import niveles.*
 import configuraciones.*
-import factory.*
 import vidas-y-mate.*
 
 object nivelManager {

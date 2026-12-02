@@ -1,6 +1,5 @@
 import personaje.*
 import colision-y-clases.*
-import direcciones.*
 import obstaculos.*
 
 // NIVEL 1
@@ -16,12 +15,14 @@ class Yarará inherits Colisionable {
     override method interactuarCon(personaje) {
         if(not game.hasVisual(self)) {
           game.addVisual(self)
+          game.removeVisual(jacinta)
+          game.addVisual(jacinta)
           game.sound("audioYarara.mp3").play()
           personaje.recibirDanio()
           game.say( personaje, "¡Ay! me picó una yarará" )
           personaje.serEmpujada()
           arbusto.contenido(new Vacío( arbusto = arbusto ))
-          game.schedule(2000, {self.desaparecer()})
+          game.schedule(1000, {self.desaparecer()})
         }   
     }
 

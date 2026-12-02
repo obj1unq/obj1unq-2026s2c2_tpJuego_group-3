@@ -1,11 +1,9 @@
 import colision-y-clases.*
 import wollok.game.*
 import direcciones.*
-import obstaculos.*
 import slot-y-morral.*
 import vidas-y-mate.*
 import nivelManager.*
-import niveles.*
 
 object jacinta inherits Visual {
   var property nivelActual = nivelManager.escenaActual()
@@ -46,8 +44,16 @@ object jacinta inherits Visual {
 
   method cantidadIngredientes() = inventario.cantidadIngredientes()
 
+  method agregarIngrediente(ingrediente) {
+    inventario.agregarIngrediente(ingrediente)
+  }
+
   method dejarIngrediente() {
     inventario.removerIngrediente()
+  }
+
+  method cargarIngredientes(ingredientes) {
+    inventario.cargarIngredientes(ingredientes)
   }
 
   method recibirDanio() {

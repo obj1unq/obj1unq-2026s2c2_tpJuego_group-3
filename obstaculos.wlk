@@ -1,5 +1,4 @@
 import wollok.game.*
-import personaje.*
 import factory.*
 import colision-y-clases.*
 import ingredientes.*

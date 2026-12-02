@@ -3,8 +3,6 @@ import wollok.game.*
 import personaje.*
 import direcciones.*
 import slot-y-morral.*
-import niveles.*
-import vidas-y-mate.*
 
 object config {
 	method configurarEscenario() {

@@ -10,7 +10,7 @@ class Ingrediente {
     method nombre()
 
     method interactuarCon(personaje) {
-        morral.agregarIngrediente(self)
+        personaje.agregarIngrediente(self)
         game.sound("audioItemPickUp.mp3").play()
         game.say( personaje, "¡Genial! encontré " + self.nombre() )
         arbusto.marcarIngredienteRecolectado()

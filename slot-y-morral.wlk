@@ -15,10 +15,20 @@ class Slot {
 }
 
 object morral {
-    const property ingredientes = []    // lo hice como lista porque entiendo que puede tener repetidos
+    const property ingredientes = [] 
+    const capacidadMaxima = 3
     
     method agregarIngrediente(ingrediente) {
+        self.validarAgregar()
         ingredientes.add(ingrediente)
+    }
+
+    method validarAgregar() {
+        if(self.cantidadIngredientes() >= capacidadMaxima) {
+            game.sound("audioNoSePuede.mp3").play()
+            game.say( jacinta, "¡No puedo llevar más ingredientes!" )
+            self.error("")
+        }
     }
 
     method tiene(ingrediente) {
