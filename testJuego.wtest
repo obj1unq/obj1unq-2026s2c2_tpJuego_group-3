@@ -316,6 +316,40 @@ describe "nivel manager y niveles" {
     nivelManager.actualizarEscena()
     assert.equals(introNivel2, nivelManager.escenaActual())
   }
+  test "No permite avanzar del nivel 2 si el lobizón sigue en pantalla" {
+    nivel2.activarNivel()
+    nivelManager.escenaActual(nivel2)
+
+    assert.throwsException({ nivelManager.actualizarEscena() })
+    assert.equals(nivel2, nivelManager.escenaActual())
+  }
+
+  test "Al perder en el nivel 2 pasa a gameOver y luego reinicia en el mismo nivel 2" {
+    nivel2.activarNivel()
+    nivelManager.escenaActual(nivel2)
+
+    // Jacinta pierde sus vidas
+    nivelManager.perder()
+    assert.equals(gameOver, nivelManager.escenaActual())
+
+    
+    nivelManager.actualizarEscena()
+    assert.equals(nivel2, nivelManager.escenaActual())
+  }
+
+  test "Pasa de nivel 3 a finDelJuego, luego a creditos y reinicia en intro" {
+    nivel3.activarNivel()
+    nivelManager.escenaActual(nivel3)
+
+    nivelManager.actualizarEscena()
+    assert.equals(finDelJuego, nivelManager.escenaActual())
+
+    nivelManager.actualizarEscena()
+    assert.equals(creditos, nivelManager.escenaActual())
+
+    nivelManager.actualizarEscena()
+    assert.equals(nivel1, nivelManager.escenaActual())
+  }
 }
 
 
