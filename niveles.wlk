@@ -7,6 +7,7 @@ import vidas-y-mate.*
 import nivelManager.*
 import configuraciones.*
 import colision-y-clases.*
+import mapas.*
 
 class Nivel inherits Visual {
     var property personaje = jacinta
@@ -58,6 +59,14 @@ class Nivel inherits Visual {
 
     method imagenControles() 
 
+    method mapa()  
+
+    method puedePisarse(posicion) {
+        return self.mapa().puedePisarse(posicion)
+    }
+
+    
+
 }
 
 object nivel1 inherits Nivel { // pastizal
@@ -102,6 +111,10 @@ object nivel1 inherits Nivel { // pastizal
     }
 
     override method imagenControles() = "controlesNivel1.png"
+
+    override method mapa(){
+        return mapaNivel1
+    }
 }
 
 object nivel2 inherits Nivel { // campo con caminos
@@ -168,6 +181,10 @@ object nivel2 inherits Nivel { // campo con caminos
         personaje.recargarMate()
     }
     override method imagenControles() = "controlesNivel2.png"
+
+    override method mapa(){
+        return mapaNivel2
+    }
 }
 
 object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
@@ -224,6 +241,10 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
     }
 
     override method imagenControles() = "controlesNivel3.png"
+
+    override method mapa(){
+        return mapaNivel3
+    }
 }
 
 class Meta inherits Colisionable{
