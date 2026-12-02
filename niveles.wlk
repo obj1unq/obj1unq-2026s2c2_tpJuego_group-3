@@ -15,6 +15,7 @@ class Nivel inherits Visual {
     const musica = game.sound("audioNivel1y2.mp3")
 
     method activarNivel() {
+        musicaPantallas.detener("")
         game.addVisual(self.meta())
         game.addVisual(new CartelControles(image = self.imagenControles()))
         musica.play()
@@ -107,15 +108,11 @@ object nivel1 inherits Nivel { // pastizal
 object nivel2 inherits Nivel { // campo con caminos
     override method activarNivel() {
         lago.desactivar()
-
         game.addVisual(mate)
-
         self.reiniciarEnemigos()
-
         self.persecuciónAPersonaje()
         config.inventario()
         super() 
-
         lago.activar()
     }
 
@@ -179,11 +176,8 @@ object nivel3 inherits Nivel(musica = game.sound("audioNivel3.mp3")) { // peña
 
     override method activarNivel() {
         config.inventario()
-
         game.addVisual(mate)
-
         super()
-
         self.parejas()
     }
 
@@ -267,10 +261,12 @@ class Pantalla {
     method position() = game.origin()
     method siguiente()
     method iniciar() {
+        musicaPantallas.iniciar(self.nombreMusica())
         nivelManager.iniciarPantalla()
     } 
     method validarFinal() {}
     method pararMusica() {}
+    method nombreMusica() = "audioIntro.mp3"
 }
 
 object intro inherits Pantalla {
@@ -303,18 +299,46 @@ object gameOver inherits Pantalla {
 
     override method image() = "gameover.png"
     override method siguiente() = nivelAnterior
+    override method nombreMusica() = "audioGameOver.mp3"
 }
 object finDelJuego inherits Pantalla {
     override method image() = "gameWin.png"
     override method siguiente() = creditos
+    override method nombreMusica() = "audioWin.mp3"
 }
 
 object creditos inherits Pantalla {
     override method image() = "creditos.png"
     override method siguiente() = nivel1
+    override method nombreMusica() = "audioWin.mp3"
 }
 
 class CartelControles {
     const property image
     method position() = game.at(20, 24)
+}
+
+object musicaPantallas {
+    var musica = null
+    var nombreMusica = ""
+    var sonando = false
+
+    method iniciar(_nombreMusica) {
+        if (not sonando or nombreMusica != _nombreMusica) {
+            self.detener(_nombreMusica)
+            nombreMusica = _nombreMusica
+            musica = game.sound(nombreMusica)
+            musica.shouldLoop(true)
+            musica.play()
+            sonando = true
+        }
+    }
+
+    method detener(_nombreMusica) {
+        if (sonando and nombreMusica != _nombreMusica) {
+            musica.stop()
+            sonando = false
+            nombreMusica = ""
+        }
+    }
 }
