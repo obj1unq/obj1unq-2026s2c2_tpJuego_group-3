@@ -1,81 +1,53 @@
-import morral.*
+import slot-y-morral.*
 
-class Calabaza {
+class Ingrediente {
+    const arbusto
 
-    var property arbusto
+    method position() = arbusto.position() 
 
-    method position() { return arbusto.position() }
+    method image()
 
-    method image() {
-        return "calabaza.png"
-    }
-
-    method nombre() {
-        return "calabaza"
-    }
+    method nombre()
 
     method interactuarCon(personaje) {
-        morral.agregarIngrediente(self)
+        personaje.agregarIngrediente(self)
+        game.sound( "audioItemPickUp.mp3" ).play()
         game.say( personaje, "¡Genial! encontré " + self.nombre() )
+        arbusto.marcarIngredienteRecolectado()
     }
 }
 
-class Cebolla {
+class Calabaza inherits Ingrediente {
+    override method image() = "calabaza.png"
 
-    var property arbusto
-
-    method position() { return arbusto.position() }
-
-    method image() {
-        return "cebolla.png"
-    }
-
-    method nombre() {
-        return "cebolla"
-    }
-
-    method interactuarCon(personaje) {
-        morral.agregarIngrediente(self)
-        game.say( personaje, "¡Genial! encontré " + self.nombre() )
-    }
+    override method nombre() = "calabaza"
 }
 
-class Papa {
+class Cebolla inherits Ingrediente {
+    override method image() = "cebolla.png"
 
-    var property arbusto
-
-    method position() { return arbusto.position() }
-
-    method image() {
-        return "papa.png"
-    }
-
-    method nombre() {
-        return "papa"
-    }
-
-    method interactuarCon(personaje) {
-        morral.agregarIngrediente(self)
-        game.say( personaje, "¡Genial! encontré " + self.nombre() )
-    }
+    override method nombre() = "cebolla"
 }
 
-class Choclo {
+class Papa inherits Ingrediente {
+    override method image() = "papa.png"
 
-    var property arbusto
+    override method nombre() = "papa"
+}
 
-    method position() { return arbusto.position() }
+class Choclo inherits Ingrediente {
+    override method image() = "choclo.png"
 
-    method image() {
-        return "choclo.png"
-    }
+    override method nombre() = "choclo"
+}
 
-    method nombre() {
-        return "choclo"
-    }
+class Recolectado {
+    const arbusto
+
+    method position() = arbusto.position() 
 
     method interactuarCon(personaje) {
-        morral.agregarIngrediente(self)
-        game.say( personaje, "¡Genial! encontré " + self.nombre() )
+        game.sound( "audioNoSePuede.mp3" ).play()
+        game.say( personaje, "Ya recolecté el ingrediente" )
     }
 }
