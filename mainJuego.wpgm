@@ -6,7 +6,6 @@ program Jacinta {
 	config.configurarEscenario()
 	
 	intro.iniciar()
-	//nivelManager.iniciarPantalla()
 
 	game.start()
 }
