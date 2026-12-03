@@ -1,20 +1,11 @@
-import wollok.game.*
+import configuraciones.*
+import nivelManager.*
+import niveles.*
 
-import juego.pepita
-
-object config {
-
-	method configurarEscenario() {
-		game.title("Pepita")
-		game.height(10)
-		game.width(10)
-	}
-}
-program PepitaGame {
-
+program Jacinta {
 	config.configurarEscenario()
 	
-	game.addVisualCharacter(pepita)
+	intro.iniciar()
 
 	game.start()
 }

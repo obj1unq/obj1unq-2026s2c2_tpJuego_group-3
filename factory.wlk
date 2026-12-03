@@ -1,0 +1,72 @@
+import obstaculos.*
+import enemigos.*
+import ingredientes.*
+
+object constructorYarara {
+    method construir(arbusto) {
+        return new Yarará( arbusto = arbusto )
+    }
+}
+
+object constructorVacio {
+    method construir(arbusto) {
+        return new Vacío( arbusto = arbusto )
+    }
+}
+
+object constructorCebolla {
+    method construir(arbusto) {
+        return new Cebolla( arbusto = arbusto )
+    }
+}
+
+object constructorCalabaza {
+    method construir(arbusto) {
+        return new Calabaza( arbusto = arbusto )
+    }
+}
+
+object constructorChoclo{ 
+    method construir(arbusto) {
+        return new Choclo( arbusto = arbusto )
+    }
+}
+
+object constructorPapa {
+    method construir(arbusto) {
+        return new Papa( arbusto = arbusto )
+    }
+}
+
+object factoryArbustos{
+    method crear(){
+        const contenidos = [
+            constructorYarara, constructorYarara, constructorVacio, constructorCebolla, constructorCalabaza, constructorChoclo, constructorPapa, constructorVacio, constructorYarara, constructorVacio, constructorYarara, constructorVacio
+        ]
+
+        contenidos.forEach( { contenido => 
+            const arbusto = new Arbusto( 
+                    position = generadorDeAleatoriedad.posicionAleatoria(),
+                    tipo = generadorDeAleatoriedad.tipoArbustoAleatorio()
+                )
+                arbusto.contenido( contenido.construir(arbusto) ) 
+                game.addVisual(arbusto)
+            }
+        )
+    }
+}
+
+object generadorDeAleatoriedad {
+    method posicionAleatoria() {
+        return game.at(
+            ( 5..game.width() - 5).anyOne(),
+            ( 5..game.height() - 5).anyOne()
+        )
+    }
+
+    method tipoArbustoAleatorio() {
+        const morfologías = ["floresRosas", "floresAmarillas"]
+
+        return new TipoArbusto( morfología = morfologías.anyOne(), estado = "simple" )
+    }
+}
